@@ -20,3 +20,7 @@ Downloads expire on **12 December 2026**. Save a copy or use **Actions → Build
 ## Privacy
 
 This repository contains application sources and starter lessons only. Saved accounts, browser sessions, recordings, and personal learning progress are excluded. End users store their data locally.
+
+## Verified on cloud Macs
+
+[Armenian and English interface checks passed on both Apple Silicon and Intel](https://github.com/WindyJunsa/video-studio/actions/runs/46141478372). Each packaged app was launched and its rendered lesson, preparation guide, and native window screenshot checked. This does not yet verify live YouTube playback, completed sign-in, or microphone recording.
