@@ -10,7 +10,11 @@ The Windows `.exe` cannot run natively on macOS. The Mac application is **VideoS
 
 The same source builds both versions. A universal application would also require universal builds of all Python extensions and embedded runtimes. The current speech-recognition dependencies ship separate architecture wheels, so there are two native downloads. Both architectures were successfully built and checked on GitHub's macOS 15 machines on 28 November 2026. This does not establish live playback or authenticated service compatibility.
 
-## Downloads
+## Current downloads
+
+Use the [latest complete desktop release](https://github.com/WindyJunsa/video-studio/releases/latest) for the prepared starter lessons. The older initial build links below are retained only as build history.
+
+## Initial build history
 
 - [Apple Silicon (M-series Macs)](https://github.com/WindyJunsa/video-studio/actions/runs/46140645368/artifacts/15261013598), about 425 MB.
 - [Intel Macs](https://github.com/WindyJunsa/video-studio/actions/runs/46140645368/artifacts/15261693820), about 468 MB.

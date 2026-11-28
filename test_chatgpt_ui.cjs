@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const {JSDOM}=require('./test_dom.cjs');
+const dom=new JSDOM('<aside><div id="episodes"></div><button id="youtube-login"></button></aside>',{runScripts:'outside-only'}),w=dom.window;
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false};
+let changed,required,actions=[];
+const bridge={chatgptState:cb=>cb(JSON.stringify({connected:false,state:'disconnected'})),chatgptChanged:{connect:fn=>changed=fn},chatgptRequired:{connect:fn=>required=fn}};
+for(const name of ['connectChatGPT','refreshChatGPT','cancelChatGPTLogin','disconnectChatGPT','configureProxy'])bridge[name]=()=>actions.push(name);
+w.testBridge=bridge;vm.runInContext(fs.readFileSync(__dirname+'/ui/chatgpt.js','utf8')+'\nChatGPTView.connect(testBridge);',dom.getInternalVMContext());
+const q=s=>w.document.querySelector(s);
+assert(q('#chatgpt-account').textContent.includes('Settings'));assert(q('.sidebar-footer #chatgpt-account'));assert(!q('aside #youtube-login'));assert(q('#settings-youtube #youtube-login'));assert(q('#settings-proxy [data-action=proxy]'));q('#chatgpt-account').click();assert(q('dialog').open);q('[data-action=proxy]').click();assert.equal(actions.pop(),'configureProxy');assert(!q('dialog').open);required();assert(q('dialog').open);
+q('[data-action="connect"]').click();assert.equal(actions.pop(),'connectChatGPT');
+changed(JSON.stringify({connected:false,state:'waiting'}));assert(!q('[data-action="cancel"]').hidden);
+q('[data-action="cancel"]').click();assert.equal(actions.pop(),'cancelChatGPTLogin');
+changed(JSON.stringify({connected:true,state:'connected',email:'<img src=x onerror=alert(1)>',plan:'plus'}));
+assert(!q('.account-name img'));assert(q('[data-action="connect"]').hidden);assert(!q('[data-action="logout"]').hidden);
+q('[data-action="logout"]').click();assert.equal(actions.pop(),'disconnectChatGPT');
+console.log('Settings: footer placement, grouped controls, proxy action, required sign-in, account states and safe rendering passed.');dom.window.close();

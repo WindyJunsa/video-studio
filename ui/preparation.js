@@ -25,7 +25,7 @@ const PreparationView=(()=>{
   const bar=q('#prep-bar');if(known)bar.value=percent;else if(running||status==='queued')bar.removeAttribute('value');else bar.value=0;
   bar.setAttribute('aria-label',q('#prep-label').textContent);q('#preparation-progress').dataset.state=status;
   let detail='';if(p.total>0&&p.completed>=0){if(p.unit==='seconds')detail=time(p.completed)+' / '+time(p.total)+' audio processed';else if(p.unit==='bytes')detail=(p.completed/1048576).toFixed(1)+' / '+(p.total/1048576).toFixed(1)+' MB';else detail=p.completed+' / '+p.total+' '+(p.unit||'items');}
-  q('#prep-detail').textContent=finished?(current.language==='en'?'English captions and textbook activities are ready.':'English subtitles, word meanings and activities are ready.'):detail||(['failed','needs-action','interrupted','cancelled'].includes(status)?current.status||'': 'Progress for the current stage');
+  q('#prep-detail').textContent=finished?(current.language==='en'?'English captions and practice are ready.':'English subtitles, word meanings and activities are ready.'):detail||(['failed','needs-action','interrupted','cancelled'].includes(status)?current.status||'': 'Progress for the current stage');
   let eta='';if(running){const age=Math.max(0,Date.now()/1000-(p.updatedAt||Date.now()/1000));eta=typeof p.etaSeconds==='number'?(p.etaSeconds===0?'Finishing this stage…':age>=p.etaSeconds?'Updating estimate…':'About '+duration(p.etaSeconds-age)+' left in this stage'):'Estimating time remaining…';}
   if(status==='queued')eta='Starts when the previous episode finishes';if(status==='cancelling')eta='Waiting for the current operation to stop';
   q('#prep-eta').textContent=eta;

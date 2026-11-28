@@ -33,7 +33,7 @@ const WatchView=(()=>{
  function followLabel(){q('#follow-lyrics').textContent=follow?'Following':'Resume follow';q('#follow-lyrics').setAttribute('aria-pressed',String(follow));}
  function playing(){return current?.localMedia?!q('#local').paused:player?.getPlayerState?.()===1;}
  function wake(){q('.video-pane')?.classList.remove('controls-idle');clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(playing()&&!dragging&&!q('.transport').querySelector(':focus-visible'))q('.video-pane').classList.add('controls-idle');},2600);}
- function reset(){episodeId=current.id;windowStart=-1;lastLine=-2;follow=true;followLabel();wake();update(-1,0,true);}
+ function reset(renderNow=true){episodeId=current.id;windowStart=-1;lastLine=-2;follow=true;followLabel();wake();if(renderNow)update(-1,0,true);}
  function indexAt(cues,t){for(let i=cues.length-1;i>=0;i--)if(cues[i].start<=t&&t<cues[i].end)return i;return -1;}
  function previousIndex(cues,t){
   if(!cues.length)return -1;
@@ -73,5 +73,6 @@ const WatchView=(()=>{
   const muted=current.localMedia?q('#local').muted:player?.isMuted?.();q('#mute').textContent=muted?'Sound off':'Sound on';q('#mute').setAttribute('aria-pressed',String(!!muted));
   if(!playing())q('.video-pane').classList.remove('controls-idle');
  }
- return {install,reset,update,indexAt,previousIndex,wake};
+ function invalidate(){windowStart=-1;}
+ return {install,reset,update,indexAt,previousIndex,wake,invalidate};
 })();

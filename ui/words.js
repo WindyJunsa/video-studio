@@ -1,13 +1,27 @@
 'use strict';
 // Offline Wiktionary fallback plus per-cue, contextual Codex glosses.
 const ArmenianWords=(()=>{
- const lex=window.ARMENIAN_DICTIONARY||{}, index=new Map();
+ let lex,index,loading;
  const norm=s=>s.toLowerCase().replace(/[՜՛՞]/g,'').replace(/եւ/g,'և');
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- Object.keys(lex).forEach(k=>index.set(norm(k),k));
+ function dictionary(){
+  if(index)return;
+  lex=window.ARMENIAN_DICTIONARY;
+  if(lex){index=new Map();Object.keys(lex).forEach(k=>index.set(norm(k),k));}
+ }
+ function loadDictionary(){
+  if(!loading)loading=new Promise(resolve=>{
+   const script=document.createElement('script');script.src='dictionary.js';
+   script.onload=()=>{dictionary();resolve(true);};
+   script.onerror=()=>{loading=null;script.remove();resolve(false);};document.head.append(script);
+  });
+  return loading;
+ }
  function lookup(surface,cue){
   const key=norm(surface),context=cue?.words?.find(w=>norm(w.surface)===key);
   if(context)return {lemma:context.lemma,meaning:context.meaning,source:context.uncertain?'Uncertain transcript token · check the audio':'Contextual meaning · Codex AI draft'};
+  dictionary();
+  if(!index)return {lemma:surface,meaning:'Loading the offline dictionary…',source:'Local dictionary',pending:true};
   if(index.has(key)){const head=index.get(key),entry=lex[head];return {lemma:head,meaning:entry.definitions.join('; '),source:'Offline Wiktionary · meanings depend on context',url:'https://en.wiktionary.org/wiki/'+encodeURIComponent(head)+'#Armenian'};}
   // Conservative suggestions only. Armenian inflection cannot be solved by suffix stripping alone.
   for(const suffix of ['ներում','ներից','ներով','ներին','ների','ները','ում','ից','ով','ին','ը','ն']){
@@ -21,7 +35,7 @@ const ArmenianWords=(()=>{
  function install(getCue){
   const tip=document.createElement('div');tip.id='word-tooltip';tip.className='word-tooltip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);let owner,hideTimer;
   const hide=()=>{tip.hidden=true;owner?.removeAttribute('aria-describedby');owner=null;};
-  function show(el){if(!el)return;clearTimeout(hideTimer);owner?.removeAttribute('aria-describedby');owner=el;const d=lookup(el.dataset.word,getCue(+el.dataset.wordCue));tip.innerHTML=`<strong lang="hy">${escape(el.dataset.word)}</strong><span class="word-lemma">${escape(d.lemma)}</span><p>${escape(d.meaning)}</p><small>${escape(d.source)}</small>${d.url?`<a style="color:#d2e9dd" href="${escape(d.url)}" target="_blank">Wiktionary entry & contributors ↗</a>`:''}`;tip.hidden=false;el.setAttribute('aria-describedby','word-tooltip');const r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-12))+'px';tip.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-tip.offsetHeight-12))+'px';}
+  function show(el){if(!el)return;clearTimeout(hideTimer);owner?.removeAttribute('aria-describedby');owner=el;const d=lookup(el.dataset.word,getCue(+el.dataset.wordCue));if(d.pending)loadDictionary().then(ok=>{if(owner===el){if(ok)show(el);else tip.textContent='Offline dictionary could not load. Hover again to retry.';}});tip.innerHTML=`<strong lang="hy">${escape(el.dataset.word)}</strong><span class="word-lemma">${escape(d.lemma)}</span><p>${escape(d.meaning)}</p><small>${escape(d.source)}</small>${d.url?`<a style="color:#d2e9dd" href="${escape(d.url)}" target="_blank">Wiktionary entry & contributors ↗</a>`:''}`;tip.hidden=false;el.setAttribute('aria-describedby','word-tooltip');const r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-12))+'px';tip.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-tip.offsetHeight-12))+'px';}
   document.addEventListener('pointerover',e=>{const el=e.target.closest('.hy-word');if(el)show(el);else if(!tip.contains(e.target))hideTimer=setTimeout(hide,150);});
   tip.addEventListener('pointerenter',()=>clearTimeout(hideTimer));tip.addEventListener('pointerleave',hide);
   document.addEventListener('focusin',e=>{const el=e.target.closest('.hy-word');if(el)show(el);else hide();});

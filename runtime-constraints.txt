@@ -1,0 +1,5 @@
+# Known-compatible versions for this app's local runtime (27 November 2026).
+yt-dlp==2026.11.23
+yt-dlp-ejs==0.8.0
+faster-whisper==1.2.1
+av==18.1.1

@@ -1,15 +1,6 @@
 name: Build Mac apps
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/build-macos.yml'
-      - 'build_macos.py'
-      - 'bundle_macos.py'
-      - 'VideoStudio-macOS.spec'
-      - 'requirements-macos.txt'
-      - 'macos-entitlements.plist'
 permissions:
   contents: read
 jobs:

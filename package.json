@@ -1,0 +1,6 @@
+{
+  "name": "video-studio-ui-tests",
+  "private": true,
+  "scripts": {"test": "node run_ui_tests.cjs"},
+  "devDependencies": {"jsdom": "30.1.1"}
+}

@@ -18,7 +18,14 @@ def run(output):
             finally:rpc.close()
         result['node']=subprocess.check_output([str(runtime_binary('node')),'--version'],text=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0)).strip()
         result['assets']=all((ROOT/file).is_file() for file in ['ui/index.html','ui/chatgpt.js','ui/dictionary.js','seed.json','english-unit.json','runtime/codex/LICENSE'])
-        result['ok']=result['assets'] and not result['account']['connected']
+        from starter_content import install_starters
+        from english import install_unit
+        from library_updates import update_watchlist
+        seed=json.loads((ROOT/'seed.json').read_text(encoding='utf-8'))
+        install_unit(seed);update_watchlist(seed);install_starters(seed)
+        result['starterCues']={e['id']:len(e.get('cues',[])) for e in seed['episodes']}
+        result['ok']=result['assets'] and not result['account']['connected'] and result['starterCues']=={
+            'banakum-s1e1':666,'banakum-s1e2':0,'banakum-s1e3':0,'banakum-s1e4':0,'english-friends-unit-4':359}
     except Exception as error:result.update(ok=False,error=repr(error))
     Path(output).write_text(json.dumps(result,indent=2),encoding='utf-8')
     return 0 if result['ok'] else 1

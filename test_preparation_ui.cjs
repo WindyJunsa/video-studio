@@ -1,0 +1,13 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm'),{JSDOM}=require('./test_dom.cjs');
+const dom=new JSDOM('<body><div id="status"></div></body>',{runScripts:'outside-only'}),w=dom.window,context=dom.getInternalVMContext();
+vm.runInContext('let current={id:"fixture",title:"Fixture",preparationState:"running"};let library={episodes:[current]};function time(s){return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")}',context);
+vm.runInContext(fs.readFileSync(__dirname+'/ui/preparation.js','utf8'),context);vm.runInContext('PreparationView.install()',context);
+let receive;w.fixtureBridge={preparationProgress:{connect:cb=>receive=cb}};vm.runInContext('PreparationView.connect(window.fixtureBridge)',context);
+const emit=p=>receive(JSON.stringify({episodeId:'fixture',progress:{state:'running',updatedAt:Date.now()/1000,...p}}));
+emit({stage:'asr',label:'Generating subtitles',completed:25,total:100,unit:'seconds',percent:25,etaSeconds:60});
+assert.equal(w.document.querySelector('#prep-bar').value,25);assert(w.document.querySelector('#prep-eta').textContent.includes('left in this stage'));
+emit({stage:'workbook',label:'Creating unit',percent:null,etaSeconds:null});assert(!w.document.querySelector('#prep-bar').hasAttribute('value'));assert(w.document.querySelector('#prep-eta').textContent.includes('Estimating'));
+vm.runInContext('current.preparationState="cancelled";PreparationView.render()',context);assert.equal(w.document.querySelector('#prep-eta').textContent,'');assert(w.document.querySelector('#prep-bar').hasAttribute('value'));
+vm.runInContext('current.preparationState="ready";PreparationView.render()',context);assert.equal(w.document.querySelector('#prep-bar').value,100);
+vm.runInContext('current={id:"other",preparationState:"idle"};PreparationView.render()',context);assert(w.document.querySelector('#preparation-progress').hidden);
+dom.window.close();console.log('PASS: measured stage progress, ETA, indeterminate work, terminal states and episode isolation.');

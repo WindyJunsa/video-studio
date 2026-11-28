@@ -1,5 +1,7 @@
 import sys,json,threading,functools,shutil,uuid,mimetypes,os
-if sys.platform=='win32':
+import time
+_BOOT_TIME=time.perf_counter()
+if sys.platform=='win32' and os.environ.get('VIDEO_STUDIO_SOFTWARE_RENDERING')=='1':
     os.environ.setdefault('QTWEBENGINE_CHROMIUM_FLAGS','--disable-gpu')
     os.environ.setdefault('QT_QUICK_BACKEND','software')
     os.environ.setdefault('QT_OPENGL','software')
@@ -19,6 +21,7 @@ from PySide6.QtNetwork import QNetworkProxy,QLocalServer,QLocalSocket
 from PySide6.QtGui import QDesktopServices,QIcon
 from english import install_unit,prepare_english
 from library_updates import update_watchlist
+from starter_content import install_starters
 from chatgpt_connection import ChatGPTConnection
 STATE=DATA/'library.json'
 CONFIG=DATA/'settings.json'
@@ -37,7 +40,7 @@ class Worker(QThread):
         except Exception as e:self.failed.emit(str(e))
 
 class Bridge(QObject):
-    changed=Signal(str);status=Signal(str);preparationProgress=Signal(str)
+    changed=Signal(str);episodeChanged=Signal(str);status=Signal(str);preparationProgress=Signal(str)
     chatgptChanged=Signal(str);chatgptRequired=Signal()
     def __init__(self,window,read_only=False):
         super().__init__();self.window=window;self.read_only=read_only;self.jobs=[];self.queue=[];self.running_id=None;self.download_windows=[]
@@ -51,14 +54,26 @@ class Bridge(QObject):
         self.data=json.loads((STATE if STATE.exists() else ROOT/'seed.json').read_text(encoding='utf-8'))
         install_unit(self.data)
         update_watchlist(self.data)
+        install_starters(self.data)
+        self._published={ep['id']:self._fields(ep) for ep in self.data['episodes']}
         for ep in self.data['episodes']:
             if ep.get('preparationState') in ('running','queued'):
                 ep.update(preparationState='interrupted',status='Preparation interrupted. Retry to resume saved captions and completed batches.')
                 ep['preparationProgress']={**ep.get('preparationProgress',{}),'state':'interrupted','etaSeconds':None}
-    def commit(self):
+    @staticmethod
+    def _fields(ep):return {key:json.dumps(value,ensure_ascii=False,separators=(',',':')) for key,value in ep.items()}
+    def commit(self,id=None):
         self.progress_save_timer.stop()
-        if not self.read_only:save_json(STATE,self.data)
-        self.changed.emit(json.dumps(self.data,ensure_ascii=False))
+        if not self.read_only:self.save_timer.start(350)
+        if id is None:
+            self._published={ep['id']:self._fields(ep) for ep in self.data['episodes']}
+            self.changed.emit(json.dumps(self.data,ensure_ascii=False,separators=(',',':')))
+            return
+        ep=self.episode(id);previous=self._published.get(id,{})
+        fields=self._fields(ep)
+        changes={key:ep[key] for key,value in fields.items() if previous.get(key)!=value}
+        removed=list(previous.keys()-fields.keys());self._published[id]=fields
+        if changes or removed:self.episodeChanged.emit(json.dumps({'id':id,'changes':changes,'removed':removed},ensure_ascii=False,separators=(',',':')))
     @Slot(result=str)
     def chatgptState(self):return json.dumps(self.account.state if self.account else {'connected':False,'state':'disconnected'})
     @Slot()
@@ -83,9 +98,15 @@ class Bridge(QObject):
     def flush(self):
         self.save_timer.stop()
         self.progress_save_timer.stop()
-        if not self.read_only:save_json(STATE,self.data)
+        if not self.read_only:save_json(STATE,self.data,compact=True)
     @Slot(result=str)
     def load(self):return json.dumps(self.data,ensure_ascii=False)
+    @Slot(str)
+    def reportReady(self,raw):
+        metrics=json.loads(raw);metrics['nativeReadyMs']=round((time.perf_counter()-_BOOT_TIME)*1000)
+        print('STUDIO_READY '+json.dumps(metrics),flush=True)
+        if self.read_only and '--quick-check' in sys.argv and hasattr(self.window,'capture'):
+            QTimer.singleShot(500,self.window.capture)
     def episode(self,id):return next(x for x in self.data['episodes'] if x['id']==id)
     @Slot(str)
     def selectLearningEpisode(self,id):
@@ -127,10 +148,13 @@ class Bridge(QObject):
         if key=='files':QDesktopServices.openUrl(QUrl.fromLocalFile(str(DATA/'subtitle-samples')))
         elif key in urls:QDesktopServices.openUrl(QUrl(urls[key]))
     @Slot(str,str)
-    def add(self,url,title):
+    @Slot(str,str,str)
+    def add(self,url,title,language=None):
         try:
+            language=language or self.data.get('learningView',{}).get('language','hy')
+            if language not in ('hy','en'):raise ValueError('Unsupported learning language.')
             id=uuid.uuid4().hex
-            self.data['episodes'].append({'id':id,'videoId':video_id(url),'title':title or 'New episode','cues':[],'status':'Subtitles not prepared','answers':{}})
+            self.data['episodes'].append({'id':id,'language':language,'videoId':video_id(url),'title':title or 'New episode','cues':[],'status':'Subtitles not prepared','answers':{}})
             self.commit();self.prepareEpisode(id)
         except Exception as e:self.status.emit(str(e))
     @Slot(str,str)
@@ -152,7 +176,7 @@ class Bridge(QObject):
             else:
                 ep['cues']=cues;ep['captionSource']='Imported Armenian subtitles';ep.pop('workbookFingerprint',None)
                 ep['preparationState']='stale'
-            ep['status']='Imported subtitles — verify timing and wording';self.commit()
+            ep['status']='Imported subtitles — verify timing and wording';self.commit(id)
             if lang!='en' and ep.get('language')!='en':self.prepareEpisode(id)
             return True
         except Exception as e:self.status.emit(str(e));return False
@@ -168,7 +192,7 @@ class Bridge(QObject):
         return False
     def job(self,id,fn):
         if self.busy(id):return
-        self.queue.append((id,fn));self.episode(id).update(preparationState='queued',preparationProgress={'state':'queued','label':'Waiting for the previous episode','percent':None,'etaSeconds':None},status='Queued for subtitle and workbook preparation');self.commit();self.start_next()
+        self.queue.append((id,fn));self.episode(id).update(preparationState='queued',preparationProgress={'state':'queued','label':'Waiting for the previous episode','percent':None,'etaSeconds':None},status='Queued for subtitle and workbook preparation');self.commit(id);self.start_next()
     def start_next(self):
         if self.jobs or not self.queue:return
         id,fn=self.queue.pop(0);self.running_id=id
@@ -176,8 +200,8 @@ class Bridge(QObject):
         worker=Worker(lambda log,checkpoint,cancel:fn(snapshot,log,checkpoint,cancel));self.jobs.append(worker)
         tracker=ProgressTracker()
         self.episode(id)['preparationProgress']=tracker.update({'stage':'starting','label':'Starting preparation'})
-        self.episode(id).update(preparationState='running',status='Preparing this episode…');self.commit()
-        def update(result):self.episode(id).update(json.loads(result));self.commit()
+        self.episode(id).update(preparationState='running',status='Preparing this episode…');self.commit(id)
+        def update(result):self.episode(id).update(json.loads(result));self.commit(id)
         def progress(value):
             if value.startswith(PREFIX):
                 event=tracker.update(json.loads(value[len(PREFIX):]))
@@ -196,12 +220,12 @@ class Bridge(QObject):
             if action and 'youtube' in error.lower():self.episode(id)['youtubeVerificationRequired']=True
             state='cancelled' if getattr(worker,'cancel_requested',False) else 'needs-action' if action else 'failed'
             terminal(state)
-            self.episode(id).update(preparationState=state,status=error.removeprefix('ACTION_REQUIRED: ') if action else 'Preparation stopped: '+error);self.commit();progress(error)
+            self.episode(id).update(preparationState=state,status=error.removeprefix('ACTION_REQUIRED: ') if action else 'Preparation stopped: '+error);self.commit(id);progress(error)
         def done(result):
             terminal(json.loads(result).get('preparationState','ready'))
             update(result);progress(json.loads(result).get('status','Preparation finished.'))
         def finished():
-            self.jobs.remove(worker);self.running_id=None;worker.deleteLater();self.start_next()
+            self.flush();self.jobs.remove(worker);self.running_id=None;worker.deleteLater();self.start_next()
         worker.progress.connect(progress);worker.checkpoint.connect(update);worker.done.connect(done);worker.failed.connect(failed);worker.finished.connect(finished);worker.start()
     @Slot(str)
     def cancelPreparation(self,id):
@@ -209,9 +233,9 @@ class Bridge(QObject):
         self.queue=[item for item in self.queue if item[0]!=id]
         if self.running_id==id:
             self.jobs[0].cancel_requested=True;self.jobs[0].cancel.set()
-            self.episode(id)['preparationProgress']={**self.episode(id).get('preparationProgress',{}),'state':'cancelling','etaSeconds':None};self.commit()
+            self.episode(id)['preparationProgress']={**self.episode(id).get('preparationProgress',{}),'state':'cancelling','etaSeconds':None};self.commit(id)
             self.status.emit('Cancellation requested. Waiting for the current operation to stop…')
-        else:self.episode(id).update(preparationState='cancelled',preparationProgress={'state':'cancelled','etaSeconds':None},status='Preparation cancelled. Retry when ready.');self.commit()
+        else:self.episode(id).update(preparationState='cancelled',preparationProgress={'state':'cancelled','etaSeconds':None},status='Preparation cancelled. Retry when ready.');self.commit(id)
     @Slot(str)
     def prepareEpisode(self,id):
         if self.episode(id).get('language')=='en':
@@ -268,7 +292,7 @@ class Bridge(QObject):
             if cue['hy']!=hy and ep.get('language')!='en':
                 cue.pop('words',None);ep.pop('workbookFingerprint',None)
                 ep.update(preparationState='stale',status='Transcript changed. Regenerate the unit to refresh word meanings and exercises.')
-            cue.update(hy=hy,en=en,enEdited=True);self.commit()
+            cue.update(hy=hy,en=en,enEdited=True);self.commit(id)
         except Exception as e:self.status.emit(str(e))
     @Slot(str)
     def attachMedia(self,id):
@@ -280,14 +304,14 @@ class Bridge(QObject):
         shutil.copy2(path,DATA/media)
         ep.update(localMedia=media,mediaKind='episode',mediaLabel='Your local episode',cues=[],captionSource='Import English subtitles matching this video.',status='Video attached. Import its matching English SRT / VTT.',preparationState='idle')
         ep.pop('preparationProgress',None)
-        self.commit()
+        self.commit(id)
     @Slot(str,str)
     def setEpisodeVideo(self,id,url):
         if self.busy(id):return
         try:
             vid=video_id(url);ep=self.episode(id)
             ep.update(videoId=vid,mediaKind='custom',mediaLabel='Your YouTube video',cues=[],captionSource='Prepare subtitles for this video.',status='Video changed. Fetch matching English captions.',preparationState='idle')
-            ep.pop('localMedia',None);ep.pop('preparationProgress',None);self.commit()
+            ep.pop('localMedia',None);ep.pop('preparationProgress',None);self.commit(id)
         except Exception as e:self.status.emit(str(e))
     @Slot()
     def export(self):
@@ -430,8 +454,9 @@ def main():
         QTimer.singleShot(1000,check_account_panel)
     if '--screenshot' in sys.argv:
         def capture():
-            view.page().runJavaScript('JSON.stringify({title:document.title,text:document.body.innerText,ready:document.readyState,playerState:player?.getPlayerState?.(),playbackTime:player?.getCurrentTime?.(),hoverVisible:!document.querySelector("#word-tooltip").hidden})',lambda result:(ROOT/('workbook-diagnostic.json' if '--verify-workbook' in sys.argv else 'ui-diagnostic.json')).write_text(str(result),encoding='utf-8'))
+            view.page().runJavaScript('JSON.stringify({title:document.title,text:document.body.innerText,ready:document.readyState,metrics:window.__studioMetrics,language:current.language||"hy",cueCount:current.cues.length,starterCounts:Object.fromEntries(library.episodes.map(e=>[e.id,e.cues.length])),playerState:player?.getPlayerState?.(),playbackTime:player?.getCurrentTime?.(),hoverVisible:!document.querySelector("#word-tooltip").hidden})',lambda result:(ROOT/('workbook-diagnostic.json' if '--verify-workbook' in sys.argv else 'ui-diagnostic.json')).write_text(str(result),encoding='utf-8'))
             window.grab().scaledToWidth(1400).save(str(ROOT/('workbook-preview.png' if '--verify-workbook' in sys.argv else 'preview.png')));QTimer.singleShot(1000,app.quit)
+        window.capture=capture
         view.loadFinished.connect(lambda ok:print('LOAD',ok,view.url().toString(),flush=True))
         view.page().loadingChanged.connect(lambda info:print('NETWORK',info.errorCode(),info.errorString(),flush=True))
         if '--verify-english' in sys.argv:

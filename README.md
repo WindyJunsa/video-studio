@@ -1,26 +1,54 @@
 # Video Studio
 
-A desktop app for learning Armenian and English through video, subtitles, and guided practice. Click the logo to switch language. Settings are in the bottom-left corner; lesson preparation can be collapsed.
+Learn Armenian and English through video, synchronized subtitles, and practice. Click the logo to switch languages. Settings are at the bottom left; click outside Settings to close it. The preparation guide can be hidden.
 
-## Mac downloads
+## Download
 
-For macOS 15 or later:
+[Latest release: Windows, Apple Silicon, Intel Mac, and complete source](https://github.com/WindyJunsa/video-studio/releases/latest)
 
-| Mac | Download |
-| --- | --- |
-| Apple Silicon (M-series) | [VideoStudio for Apple Silicon](https://github.com/WindyJunsa/video-studio/actions/runs/46140645368/artifacts/15261013598) |
-| Intel | [VideoStudio for Intel](https://github.com/WindyJunsa/video-studio/actions/runs/46140645368/artifacts/15261693820) |
+This is a private repository: sign in with an account that has access. Release downloads remain available rather than expiring as temporary build artifacts do.
 
-Sign in to GitHub with access to this private repository. Extract the artifact ZIP, then the app ZIP inside it, and move `VideoStudio.app` to Applications. Python, Node, and Codex are bundled. Each user signs in with their own account inside the app.
+- **Windows x64:** extract `VideoStudio-Windows-x64.zip` and run `VideoStudio/VideoStudio.exe`. Keep the whole folder together.
+- **Apple Silicon Macs:** use `VideoStudio-macOS-arm64.zip`.
+- **Intel Macs:** use `VideoStudio-macOS-x86_64.zip`.
+- **Mac installation:** macOS 15 or later; extract the ZIP and move `VideoStudio.app` to Applications. In About This Mac, an M-series Chip means Apple Silicon; an Intel Processor means Intel.
 
-Both builds passed native dependency, runtime, and signature checks on 28 November 2026. These are ad-hoc signed developer builds, not Apple-notarized releases. Live playback and completed sign-in still need device testing. See [Mac installation, validation, and build instructions](MACOS-BUILD.md).
+Python, Qt, Node, Codex and the ASR runtime are included in the app packages. No separate Codex installation or API key is required. These are developer builds: Windows is unsigned and macOS is ad-hoc signed, without Apple notarization.
 
-Downloads expire on **12 December 2026**. Save a copy or use **Actions → Build Mac apps → Run workflow** to generate fresh builds. Successful builds automatically trigger the separate interface checks.
+## Ready on first launch
 
-## Privacy
+- **Banakum, Season 1 Episode 1:** 666 timed Armenian lines, English translations, contextual word meanings, and the completed episode workbook.
+- **Friends Unit 4:** 359 timed English lines plus the supplied textbook activities, matching the command-launch version. The video is the existing official compilation; the app keeps the textbook's full-episode caveat.
+- **Banakum Episodes 2–4:** empty for new users; prepare each when wanted.
 
-This repository contains application sources and starter lessons only. Saved accounts, browser sessions, recordings, and personal learning progress are excluded. End users store their data locally.
+The two prepared examples are identical across source, Windows, and Mac packages. Updating fills older empty copies while preserving existing transcripts, custom videos, answers, and already-prepared episodes. No personal answers or accounts are shipped.
 
-## Verified on cloud Macs
+The first launch uses Armenian. Later launches restore the last selected language and episode. Both languages can add videos. New English videos get English subtitles and transcript-based practice; they do not inherit the Friends textbook or an Armenian dictionary.
 
-[Armenian and English interface checks passed on both Apple Silicon and Intel](https://github.com/WindyJunsa/video-studio/actions/runs/46141478372). Each packaged app was launched and its rendered lesson, preparation guide, and native window screenshot checked. This does not yet verify live YouTube playback, completed sign-in, or microphone recording.
+## Accounts, privacy and preparation
+
+YouTube sign-in and your own ChatGPT account are separate sections in Settings. ChatGPT generation uses that account's eligibility and usage allowance. It supports ChatGPT sign-in, not arbitrary providers' consumer subscriptions. Armenian generation sends the selected transcript to OpenAI; local Whisper ASR downloads a model on first use. Prepared starter lessons do not require generation or a ChatGPT sign-in.
+
+Video playback and new subtitle downloads require internet access. Set a local HTTP proxy in Settings if needed; Windows defaults to port 7897, Mac to a direct connection. Download failures caused by provider verification still require the user's verification step.
+
+User data is separate from the packages: `%LOCALAPPDATA%/VideoStudio` on Windows, `~/Library/Application Support/VideoStudio` on Mac, and `data/` for source launches. Saved credentials use the operating system's secure store. Export learning backups from the sidebar.
+
+## Performance
+
+The UI now receives field-level changes instead of repeatedly transferring the whole library. Status-only or background changes do not rebuild the current transcript and activity. Repeated lyric rendering was removed; visible transcript and lyric windows remain bounded to 60 lines. The offline dictionary loads on demand; contextual starter meanings remain immediately available. Windows uses normal hardware rendering rather than forcing software rendering.
+
+The same local 10,000-line UI regression improved from 1,032 ms to 394–463 ms in measured runs (a synthetic DOM test, not a promise for every machine). A fresh native source launch was ready in approximately 4.1 seconds on the development PC. Network downloads, CPU speech recognition, and provider generation remain dependent on the machine and service. Existing completed work is reused.
+
+If a Windows graphics driver has problems, start with `VIDEO_STUDIO_SOFTWARE_RENDERING=1` for software rendering. `VIDEO_STUDIO_DATA_DIR` can specify a separate data directory for diagnostics or portable use.
+
+## Run from source / command launcher
+
+Use Python 3.12 and install `requirements-desktop.txt` in a virtual environment. Run `python bundle_codex.py` and `python bundle_node.py` on Windows; on Mac use `python bundle_macos.py --arch arm64` or `--arch x86_64`, then place its verified runtime folders under `runtime/`. Start with `python app.py`; on Windows `Start.cmd` uses `.venv`, the existing user Miniconda installation, or `pythonw` on PATH.
+
+## Build and verify
+
+Run **Actions → Build desktop release → Run workflow**. It runs the offline tests, builds Windows x64 and both Mac architectures, validates the prepared starters and native interfaces, and publishes the four downloads together. A failed platform prevents publishing an incomplete release.
+
+Locally use `python run_tests.py`; UI tests use Node 26, `npm install`, then `npm test`. Native downloader and authenticated integration experiments are separate from the offline suite and are not run automatically. Build Windows with `python build_windows_release.py`; build Mac on macOS with `python build_macos.py`.
+
+The source archive includes the application, build scripts, starter lessons, licence attribution, and tests. It excludes accounts, cookies, personal answers, recordings, raw preparation caches, and generated runtime folders. Live YouTube playback, completed account sign-in, audio output, and microphone access still need user-device testing; automated startup and rendering checks do not establish those external interactions.

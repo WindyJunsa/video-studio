@@ -37,16 +37,16 @@ const LearningModes=(()=>{
   bridge?.selectLearningEpisode?.(id);
  }
  function initial(){
-  if(library.learningView){mode=library.learningView.language==='en'?'en':'hy';selected={...selected,...library.learningView.episodes};}
+  if(library.learningView){mode=library.learningView.language==='en'?'en':'hy';selected={...selected,...library.learningView.episodes};}else{mode='hy';selected={};}
   return episodes().find(e=>e.id===selected[mode])||episodes()[0]||library.episodes[0];
  }
  function render(){
   const en=isEnglish();document.body.dataset.learningLanguage=en?'en':'hy';
-  q('#learning-language').textContent=en?'English · textbook unit 4':'Armenian · one scene at a time';
+  q('#learning-language').textContent=en?(current.textbookUnit?'English · textbook unit 4':'English · video practice'):'Armenian · one scene at a time';
   q('#language-switch').setAttribute('aria-label','Learning '+(en?'English':'Armenian')+'. Switch to '+(en?'Armenian':'English'));
   document.title='Video Studio · '+(en?'English':'Armenian');
   q('#dictionary-info').hidden=en;q('#english').closest('label').hidden=en;
-  q('#add').hidden=en; // This release contains the single requested English textbook unit.
+  q('#add').hidden=false;q('#add').textContent='＋ Add an '+(en?'English':'Armenian')+' video';
   for(const id of ['downsub','savesubs','community','subtitle-sources','import-hy','translate'])q('#'+id).hidden=en;
   q('#import-en').textContent=en?'Import English subtitles · SRT / VTT':'Import English SRT / VTT';
   q('#fetch').textContent=en?'Auto prepare subtitles / retry':'Auto prepare / retry';
@@ -55,7 +55,7 @@ const LearningModes=(()=>{
   q('#auto-prepare-subtitles').disabled=busy;q('#fetch').disabled=busy;
   q('#quick-preparation-note').textContent=en?'Find English captions automatically; generate from audio if needed.':'Prepare Armenian subtitles, English meanings and this episode’s unit.';
   q('#asr').textContent=en?'Generate English subtitles from a file':'Transcribe a local video / audio';
-  q('#english-media-tools').hidden=!en;
+  q('#english-media-tools').hidden=!en;q('#view-textbook').hidden=!current.textbookUnit;
   q('.lyrics-tip').textContent=en?'Click a time to replay · English text only':'Click a time to replay · hover a word for English';
   q('.lyrics-panel').setAttribute('aria-label',en?'Synchronized English subtitles':'Synchronized bilingual subtitles');
   q('.prepare summary').firstChild.textContent=en?'English video & subtitles ':'Subtitles & episode preparation ';

@@ -3,6 +3,7 @@ import os,sys
 from pathlib import Path
 ROOT=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parent))
 def data_directory():
+    if os.environ.get('VIDEO_STUDIO_DATA_DIR'):return Path(os.environ['VIDEO_STUDIO_DATA_DIR']).expanduser().resolve()
     if not getattr(sys,'frozen',False):return ROOT/'data'
     if sys.platform=='darwin':return Path.home()/'Library'/'Application Support'/'VideoStudio'
     if sys.platform=='win32':return Path(os.environ.get('LOCALAPPDATA',Path.home()/'AppData'/'Local'))/'VideoStudio'

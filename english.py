@@ -15,7 +15,7 @@ def prepare_english(ep,proxy,log,checkpoint,cancel,session_provider=None):
     from pipeline import transcribe_audio
     work=DATA/'preparation'/ep['id'];work.mkdir(parents=True,exist_ok=True)
     if ep.get('cues'):
-        return {'preparationState':'ready','status':'English captions and textbook unit ready.','youtubeVerificationRequired':False}
+        return {'preparationState':'ready','status':'English captions and practice ready.','youtubeVerificationRequired':False}
     if ep.get('localMedia'):
         cues=transcribe_audio(DATA/Path(ep['localMedia']).name,log,cancel,language='en')
         source='Whisper English ASR draft'
@@ -26,7 +26,7 @@ def prepare_english(ep,proxy,log,checkpoint,cancel,session_provider=None):
             session_provider=session_provider)
     if not cues:raise ValueError('No English speech or subtitles found.')
     value={'cues':cues,'captionSource':source+' · '+ep.get('mediaLabel','English video'),
-           'preparationState':'ready','status':'English captions ready. The textbook unit is preserved.',
+           'preparationState':'ready','status':'English captions ready. '+('The textbook unit is preserved.' if ep.get('textbookUnit') else 'Transcript-based practice is available.'),
            'youtubeVerificationRequired':False}
     checkpoint(value)
     return value

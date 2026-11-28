@@ -1,10 +1,5 @@
 name: Check Mac interfaces
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/check-macos-ui.yml'
-      - 'check_macos_ui.py'
   workflow_dispatch:
     inputs:
       build_run_id:

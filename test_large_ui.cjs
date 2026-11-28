@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm'),{JSDOM}=require('./test_dom.cjs');
+const dom=new JSDOM(fs.readFileSync(__dirname+'/ui/index.html','utf8'),{url:'http://127.0.0.1:9999/',runScripts:'outside-only'}),w=dom.window;
+let seed=JSON.parse(fs.readFileSync(__dirname+'/seed.json','utf8'));
+seed.episodes[0].cues=Array.from({length:10000},(_,i)=>({start:i*2,end:i*2+2,hy:'Բարև '+i,en:'Hello '+i}));
+w.matchMedia=()=>({matches:false});w.HTMLElement.prototype.scrollTo=function(){};w.HTMLMediaElement.prototype.pause=()=>{};w.qt={webChannelTransport:{}};
+w.QWebChannel=function(t,cb){cb({objects:{studio:{load:cb=>cb(JSON.stringify(seed)),changed:{connect(){}},status:{connect(){}},answer(){}}}})};
+const start=performance.now();
+for(const file of ['dictionary','words','workbook','watch','preparation','english-unit','languages','lesson-builder','app'])vm.runInContext(fs.readFileSync(__dirname+'/ui/'+file+'.js','utf8'),dom.getInternalVMContext());
+assert.equal(w.document.querySelectorAll('.cue').length,60);
+assert.equal(w.document.querySelector('#youtube-api'),null);
+w.document.querySelector('#next-lines').click();assert.equal(w.document.querySelector('.cue').dataset.cue,'60');
+w.document.querySelector('[data-tab="details"]').click();assert.equal(w.document.querySelector('.cue').dataset.cue,'60');
+console.log('PASS: 10,000 cues bounded to 60 rendered rows; no idle YouTube request; transcript preserved across tabs. '+Math.round(performance.now()-start)+'ms including dictionary and DOM startup.');
+dom.window.close();

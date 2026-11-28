@@ -36,9 +36,9 @@ def align_english(cues,english):
         cue['en']=' '.join(dict.fromkeys(e.get('hy',e.get('text','')) for e in hits))
     return cues
 
-def save_json(path,obj):
+def save_json(path,obj,compact=False):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');os.replace(tmp,path)
+    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=None if compact else 2),encoding='utf-8');os.replace(tmp,path)
 
 def video_id(url):
     from urllib.parse import urlparse,parse_qs
