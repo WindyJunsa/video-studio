@@ -1,0 +1,76 @@
+name: Check Mac interfaces
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: 'Successful Build Mac apps run ID (blank uses latest)'
+        required: false
+        type: string
+  workflow_run:
+    workflows: ['Build Mac apps']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    name: Open Mac app ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select successful build
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          REQUESTED_RUN: ${{ github.event.workflow_run.id || inputs.build_run_id }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          base = 'https://api.github.com/repos/' + os.environ['REPOSITORY']
+          def get(path):
+              request = urllib.request.Request(base + path, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+          selected = os.environ.get('REQUESTED_RUN')
+          if not selected:
+              runs = get('/actions/workflows/build-macos.yml/runs?status=success&branch=main&per_page=1')['workflow_runs']
+              assert runs, 'No successful Mac build is available yet'
+              selected = str(runs[0]['id'])
+          assert selected.isdigit(), 'Invalid build run ID'
+          run = get('/actions/runs/' + selected)
+          assert run['name'] == 'Build Mac apps' and run['conclusion'] == 'success', 'Select a successful Mac build'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('run_id=' + selected + '\n')
+          print('Checking packaged apps from build ' + selected + ', commit ' + run['head_sha'])
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: VideoStudio-macOS-${{ matrix.arch }}
+          path: downloaded
+          run-id: ${{ steps.build.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Open Armenian and English interfaces
+        run: python check_macos_ui.py downloaded/VideoStudio-macOS-${{ matrix.arch }}.zip
+      - name: Save native window screenshots and checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macOS-interface-${{ matrix.arch }}
+          path: macos-ui-check/
+          if-no-files-found: ignore
+          retention-days: 14
