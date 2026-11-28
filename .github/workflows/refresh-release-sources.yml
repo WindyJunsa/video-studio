@@ -1,0 +1,44 @@
+name: Refresh release sources
+on:
+  workflow_run:
+    workflows: ['Build desktop release']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-release-sources.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  sources:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Refresh source archive only when packaged application code is unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+        run: |
+          if [[ -z "$BASE_SHA" ]]; then
+            for attempt in {1..20}; do
+              result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release-desktop.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0] // empty | [.head_sha, (.run_number|tostring)] | @tsv')
+              if [[ -n "$result" ]]; then read -r BASE_SHA RUN_NUMBER <<< "$result"; break; fi
+              sleep 6
+            done
+          fi
+          [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ && "$RUN_NUMBER" =~ ^[0-9]+$ ]]
+          while IFS= read -r path; do
+            case "$path" in
+              build_windows_release.py|export_macos_sources.py|.github/workflows/refresh-release-sources.yml|'') ;;
+              *) echo 'Application changes need a new desktop build; leaving release sources unchanged.'; exit 0 ;;
+            esac
+          done < <(git diff --name-only "$BASE_SHA" HEAD)
+          python export_macos_sources.py
+          gh release upload "v1.1.$RUN_NUMBER" dist/VideoStudio-source.zip --clobber

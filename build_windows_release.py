@@ -22,7 +22,9 @@ def main():
     forbidden = {'auth.json','library.json','chatgpt-account','browser-profile','request.txt'}
     if any(p.name in forbidden for p in target.rglob('*')):
         raise RuntimeError('Private state found in the distribution')
-    print(shutil.make_archive(str(root/'dist/VideoStudio-Windows-x64'), 'zip', root/'dist', 'VideoStudio'))
+    archive=shutil.make_archive(str(root/'dist/VideoStudio-Windows-x64'), 'zip', root/'dist', 'VideoStudio')
+    # A Windows console may use a legacy encoding even when the project path is Armenian.
+    print('Built and verified: '+Path(archive).name)
 
 
 if __name__ == '__main__':

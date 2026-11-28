@@ -14,7 +14,7 @@ def main():
         'build_desktop.py','build_windows_release.py','bundle_codex.py','bundle_node.py','VideoStudio.spec',
         'requirements-desktop.txt','runtime-constraints.txt','Start.cmd','README.md','RELEASE_NOTES.md',
         'run_tests.py','run_ui_tests.cjs','package.json','check_windows_ui.py','export_macos_sources.py',
-        '.github/workflows/release-desktop.yml']
+        '.github/workflows/release-desktop.yml','.github/workflows/refresh-release-sources.yml']
     files=[ROOT/name for name in names]
     files += list(ROOT.glob('test_*.py')) + list(ROOT.glob('test_*.cjs'))
     files += [p for p in (ROOT/'ui').iterdir() if p.is_file() and p.suffix in ('.html','.js','.css')]
