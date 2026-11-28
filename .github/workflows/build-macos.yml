@@ -1,0 +1,67 @@
+name: Build Mac apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-macos.yml'
+      - 'build_macos.py'
+      - 'bundle_macos.py'
+      - 'VideoStudio-macOS.spec'
+      - 'requirements-macos.txt'
+      - 'macos-entitlements.plist'
+permissions:
+  contents: read
+jobs:
+  build:
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Locate app sources
+        id: source
+        shell: bash
+        run: |
+          if [[ -f build_macos.py ]]; then
+            echo 'path=.' >> "$GITHUB_OUTPUT"
+          elif [[ -f Armenian-Video-Studio/build_macos.py ]]; then
+            echo 'path=Armenian-Video-Studio' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Missing Video Studio sources'; exit 1
+          fi
+      - name: Check native architecture
+        run: python -c "import platform; assert platform.machine() == '${{ matrix.arch }}', platform.machine()"
+      - name: Install native dependencies
+        working-directory: ${{ steps.source.outputs.path }}
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-macos.txt
+      - name: Build and check the Mac app
+        working-directory: ${{ steps.source.outputs.path }}
+        run: python build_macos.py
+      - name: Save app download
+        uses: actions/upload-artifact@v4
+        with:
+          name: VideoStudio-macOS-${{ matrix.arch }}
+          path: ${{ steps.source.outputs.path }}/dist/VideoStudio-macOS-${{ matrix.arch }}.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Save dependency check
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macOS-check-${{ matrix.arch }}
+          path: ${{ steps.source.outputs.path }}/build-cache/macos-${{ matrix.arch }}-check.json
+          if-no-files-found: ignore

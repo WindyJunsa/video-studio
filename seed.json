@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "episodes": [
+    {
+      "id": "banakum-s1e1",
+      "videoId": "qrgWVmAlIRQ",
+      "title": "Banakum · Season 1, Episode 1",
+      "series": "Բանակում / Banakum",
+      "channel": "SHANT TV Armenia",
+      "sourceUrl": "https://www.youtube.com/watch?v=qrgWVmAlIRQ",
+      "genre": "Military comedy / drama",
+      "learningNote": "Colloquial speech and military vocabulary. Difficulty will be assessed from an actual transcript.",
+      "cues": [],
+      "answers": {},
+      "status": "Official TV episode · Auto prepare to retrieve captions and create a unit"
+    },
+    {
+      "id": "full-house-s1e1",
+      "videoId": "yQMHa5oZ3Nk",
+      "title": "Full House · Season 1, Episode 1",
+      "series": "Ֆուլ Հաուս / Full House",
+      "channel": "Armenia TV",
+      "sourceUrl": "https://www.youtube.com/watch?v=yQMHa5oZ3Nk",
+      "genre": "Sitcom",
+      "learningNote": "Everyday apartment-sharing situations; fast conversational speech. Difficulty will be assessed from an actual transcript.",
+      "cues": [],
+      "answers": {},
+      "status": "Official TV episode · Auto prepare to retrieve captions and create a unit"
+    },
+    {
+      "id": "anatolian-story-e1",
+      "videoId": "dqFXkmXpZhI",
+      "title": "Anatolian Story · Episode 1",
+      "series": "Անատոլիական պատմություն / Anatolian Story",
+      "channel": "Armenian Public TV",
+      "sourceUrl": "https://www.youtube.com/watch?v=dqFXkmXpZhI",
+      "genre": "Drama",
+      "learningNote": "Historical and identity-related themes; potentially denser vocabulary. Difficulty will be assessed from an actual transcript.",
+      "cues": [],
+      "answers": {},
+      "status": "Official TV episode · Auto prepare to retrieve captions and create a unit"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+data/
+runtime/
+runtime-macos/
+build/
+build-cache/
+dist/
+__pycache__/
+*.pyc
+.venv/
