@@ -32,14 +32,15 @@ def main():
                 raise RuntimeError(f'{language}: the web interface did not return a diagnostic result')
             diagnostic = diagnostics[0]
             report = json.loads(diagnostic.read_text(encoding='utf-8'))
-            assert report.get('ready') == 'complete', report
-            assert report.get('title') == 'Video Studio', report
-            assert expected in report.get('text', ''), f'{language}: starter lesson did not render'
-            assert 'Next step' in report.get('text', ''), f'{language}: preparation guide did not render'
             image = diagnostic.parent / 'preview.png'
             assert image.is_file() and image.stat().st_size > 1000, 'No native window screenshot'
             shutil.copy2(image, output / f'{language}-window.png')
             shutil.copy2(diagnostic, output / f'{language}-interface.json')
+            assert report.get('ready') == 'complete', report
+            expected_title = 'Video Studio · ' + ('Armenian' if language == 'hy' else 'English')
+            assert report.get('title') == expected_title, report
+            assert expected in report.get('text', ''), f'{language}: starter lesson did not render'
+            assert 'Next step' in report.get('text', ''), f'{language}: preparation guide did not render'
             # The next launch must create a fresh report, never reuse the prior language's result.
             diagnostic.unlink()
             image.unlink()
