@@ -21,6 +21,13 @@ def cached_audio(ep,work):
         except (ValueError,KeyError,OSError,TypeError):pass
     return None
 
+def track_key(tracks,language):
+    if language=='zh':
+        for code in ('zh-hans','zh-cn','zh-sg','zh-hans-cn','zh-hans-orig','zh','zh-orig'):
+            for key,values in tracks.items():
+                if values and key.lower()==code:return key
+    return next((k for k,v in tracks.items() if v and (k==language or k.startswith(language+'-'))),None)
+
 def retrieve(ep,work,proxy,log,cancel,transcribe,session_cookies=None,session_provider=None):
     import yt_dlp
     language=ep.get('language','hy');name={'hy':'Armenian','en':'English','zh':'Chinese'}[language]
@@ -68,12 +75,12 @@ def retrieve(ep,work,proxy,log,cancel,transcribe,session_cookies=None,session_pr
         with open_client() as y:
             meta=y.extract_info(url,download=False)
             tracks=meta.get('subtitles') or {};kind='Publisher captions'
-            key=next((k for k,v in tracks.items() if v and (k==language or k.startswith(language+'-'))),None)
+            key=track_key(tracks,language)
             if not key:
                 tracks={k:[t for t in values if not parse_qs(urlparse(t.get('url','')).query).get('tlang')]
                         for k,values in (meta.get('automatic_captions') or {}).items()}
                 kind='YouTube ASR draft'
-                key=next((k for k,v in tracks.items() if v and (k==language or k.startswith(language+'-'))),None)
+                key=track_key(tracks,language)
             if key:
                 track=next((t for ext in ('json3','vtt','srt') for t in tracks[key] if t.get('ext')==ext),None)
                 if track:

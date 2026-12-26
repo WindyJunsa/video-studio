@@ -1,4 +1,9 @@
-Mandarin Chinese and lesson providers
+Simplified Chinese, pinyin and English subtitles
+
+- Read three synchronized lines in the player and transcript. Chinese characters appear in simplified form, followed by tone-marked pinyin and English.
+- Existing Chinese captions use local conversion. Prepared word readings and saved answers are preserved.
+- Confirm the video, choose a subtitle source and review what the app will generate. The guide shows when a download, transcription, sign-in or API key is needed.
+- All nine activities remain available. Dictation hides the lines until you reveal them.
 
 - Click the logo to switch between Armenian, English and Chinese. Each watchlist remembers the selected video.
 - Prepare the beginner Mandarin video or add your own. Chinese supports original captions, local speech recognition, English translation, pinyin hover and video exercises.

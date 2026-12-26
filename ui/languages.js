@@ -63,13 +63,31 @@ const LearningModes=(()=>{
   q('#quick-preparation-note').textContent=en?'Find English captions automatically; generate from audio if needed.':zh?'Prepare Chinese subtitles, pinyin and translations.':'Prepare Armenian subtitles, English meanings and this episode’s unit.';
   q('#asr').textContent=en?'Generate English subtitles from a file':'Transcribe a local video / audio';
   q('#english-media-tools').hidden=!en;q('#view-textbook').hidden=!current.textbookUnit;
-  q('.lyrics-tip').textContent=zh?'Hover a word for pinyin and English':en?'Click a time to replay · English text only':'Click a time to replay · hover a word for English';
-  q('.lyrics-panel').setAttribute('aria-label',en?'Synchronized English subtitles':'Synchronized bilingual subtitles');
+  q('.lyrics-tip').textContent=zh?'Simplified Chinese · Pinyin · English':en?'Click a time to replay · English text only':'Click a time to replay · hover a word for English';
+  q('.lyrics-panel').setAttribute('aria-label',zh?'Simplified Chinese, pinyin and English subtitles':en?'Synchronized English subtitles':'Synchronized bilingual subtitles');
   q('.prepare summary').firstChild.textContent=en?'English video & subtitles ':'Subtitles & episode preparation ';
   const ps=q('.prepare').querySelectorAll(':scope > p');
   ps[0].innerHTML=en?'<b>Textbook unit 4:</b> the official Friends compilation is a scene sampler, not the full episode. Attach your own S3E2 video and matching English subtitles to use the complete unit.':prepareIntro;
   ps[1].innerHTML=en?'English subtitles are plain text. Fetch captions from YouTube, import SRT / VTT, or generate them from audio. No dictionary or word-by-word translation is used. The textbook exercises and your answers are kept when subtitles change. Full-episode timestamps do not match the compilation.':prepareNote;
   let media=q('#english-media-label');if(!media){media=document.createElement('p');media.id='english-media-label';media.className='muted';q('.screen').before(media);}media.hidden=!en;media.textContent=en?current.mediaLabel||'English video':'';
+ }
+ function pinyin(cue){
+  if(mode!=='zh'||!cue?.words?.length)return '';
+  let out='',offset=0;
+  for(const word of cue.words){
+   if(!word.surface||!word.pinyin)return '';
+   const at=cue.hy.indexOf(word.surface,offset);
+   if(at<0)return '';
+   const between=cue.hy.slice(offset,at);
+   out+=between+(out&&!/\s$/.test(out+between)&&!/[“‘（「]$/.test(between)?' ':'')+word.pinyin.trim();
+   offset=at+word.surface.length;
+  }
+  const punctuation={'，':',','。':'.','！':'!','？':'?','：':':','、':',','；':';'};
+  return (out+cue.hy.slice(offset)).replace(/[，。！？：、；]/g,c=>punctuation[c]);
+ }
+ function pronunciation(cue){
+  const text=pinyin(cue);
+  return text?'<p lang="zh-Latn" class="pinyin">'+esc(text)+'</p>':'';
  }
  function markup(text,index){
   if(mode!=='zh')return isEnglish()?esc(text):ArmenianWords.markup(text,index);
@@ -83,5 +101,5 @@ const LearningModes=(()=>{
   }
   return html+esc(text.slice(offset));
  }
- return {install,render,choose,initial,episodes,isEnglish,markup};
+ return {install,render,choose,initial,episodes,isEnglish,markup,pronunciation,pinyin};
 })();

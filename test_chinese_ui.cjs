@@ -20,6 +20,15 @@ cycle();cycle();
 assert.equal(w.document.body.dataset.learningLanguage,'zh');
 assert(q('#add').textContent.includes('Chinese'));
 assert.equal(q('#lines [lang=zh]').textContent,'你好，你好！');
+assert.equal(q('#builder-path').children.length,3);
+assert(q('.builder-example').textContent.includes('Wǒmen'));
+assert.equal(q('#lines .pinyin').textContent,'nǐ hǎo, nǐ hǎo!');
+w.eval('WatchView.update(0,0,true)');
+assert.equal(q('#lyrics-lines .pinyin').textContent,'nǐ hǎo, nǐ hǎo!');
+assert.equal(q('#lyrics-lines .pinyin').nextElementSibling.textContent,'Hello!');
+w.eval("tab='dictation';WatchView.update(0,0,true)");
+assert(!q('#lyrics-lines .pinyin'));
+w.eval("tab='before';WatchView.update(0,0,true)");
 const words=q('#lines').querySelectorAll('.hy-word');
 assert.equal(words.length,2);
 words[1].focus();
@@ -31,7 +40,8 @@ for (const option of ['grok-api','gemini-api','claude-api','gemini','claude','gr
  assert.equal(q('#provider-credentials').hidden,!option.endsWith('-api'));
  assert(q('#settings-chatgpt').hidden);
 }
-step();step();
+step();assert(q('#builder-body').textContent.includes('Use saved subtitles'));
+step();assert(q('.builder-review').textContent.includes('nine practice activities'));
 assert(q('#builder-body').textContent.includes('Grok'));
 assert(q('#builder-body').textContent.includes('Chinese subtitles'));
 step();assert.deepEqual(w.preparationRequests,['zh-demo']);

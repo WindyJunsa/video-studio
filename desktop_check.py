@@ -6,6 +6,8 @@ from studio_paths import ROOT,runtime_binary
 def run(output):
     result={}
     try:
+        from pipeline import simplified
+        if simplified('學習漢語')!='学习汉语':raise RuntimeError('Simplified Chinese converter unavailable')
         from PySide6 import QtCore,QtWebEngineCore
         from faster_whisper import WhisperModel
         import av,ctranslate2,yt_dlp,tokenizers

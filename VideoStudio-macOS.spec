@@ -11,9 +11,9 @@ for name in ('codex','node'):
     binaries.append((str(runtime/name/name),'runtime/'+name))
     for item in (runtime/name).iterdir():
         if item.is_file() and item.name!=name:datas.append((str(item),'runtime/'+name))
-for package in ('faster_whisper','ctranslate2','av','tokenizers','yt_dlp_ejs'):
+for package in ('faster_whisper','ctranslate2','av','tokenizers','yt_dlp_ejs','opencc'):
     d,b,h=collect_all(package);datas+=d;binaries+=b;hiddenimports+=h
-for package in ('yt-dlp','faster-whisper','ctranslate2','huggingface-hub'):
+for package in ('yt-dlp','faster-whisper','ctranslate2','huggingface-hub','opencc-python-reimplemented'):
     datas+=copy_metadata(package)
 a=Analysis([str(root/'app.py')],pathex=[str(root)],binaries=binaries,datas=datas,hiddenimports=hiddenimports,
     excludes=['torch','tensorflow','transformers','scipy','pandas','matplotlib','IPython','notebook','PyQt5','PyQt6','PySide2','triton','pytest'])

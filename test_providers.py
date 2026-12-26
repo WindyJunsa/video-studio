@@ -81,6 +81,41 @@ class ProviderTests(unittest.TestCase):
             self.assertFalse(json.loads(other.lessonProvider())['hasKey'])
             self.assertEqual(len([e for e in other.data['episodes'] if e['id']=='mandarin-intro']),1)
 
+    def test_simplified_subtitles_and_migration(self):
+        from youtube_source import track_key
+        self.assertEqual(track_key({'zh-Hant':[1],'zh-Hans':[2]},'zh'),'zh-Hans')
+        self.assertEqual(track_key({'zh-TW':[1]},'zh'),'zh-TW')
+        ep={'language':'zh','cues':[dict(hy='學生，學生！',en='Students!',start=0,end=2,
+            words=[dict(surface='學生',lemma='學生',pinyin='xuésheng') for _ in range(2)])],
+            'workbook':{'words':[{'hy':'學生','example':'我是學生。'}]},'workbookFingerprint':'old',
+            'answers':{'my-answer':'我的筆記'}}
+        p.normalize_chinese_episode(ep)
+        cue=ep['cues'][0]
+        self.assertEqual(cue['hy'],'学生，学生！')
+        self.assertEqual(cue['sourceText'],'學生，學生！')
+        self.assertEqual([w['surface'] for w in cue['words']],['学生','学生'])
+        self.assertEqual(cue['words'][1]['pinyin'],'xuésheng')
+        self.assertEqual(ep['workbook']['words'][0]['example'],'我是学生。')
+        self.assertEqual(ep['answers']['my-answer'],'我的筆記')
+        self.assertEqual(ep['workbookFingerprint'],p.fingerprint(ep['cues']))
+        previous=json.dumps(ep)
+        p.normalize_chinese_episode(ep)
+        self.assertEqual(json.dumps(ep),previous)
+
+    def test_zh_import_and_correction(self):
+        with patch.object(app,'CONFIG',self.root/'settings.json'),patch.object(app,'STATE',self.root/'library.json'):
+            b=app.Bridge(None)
+            sub=self.root/'demo.srt'
+            sub.write_text('1\n00:00:00,000 --> 00:00:02,000\n學習漢語。\n',encoding='utf8')
+            with patch.object(b,'prepareEpisode'):
+                self.assertTrue(b.importSubtitlePath('mandarin-intro','zh',str(sub)))
+            cue=b.episode('mandarin-intro')['cues'][0]
+            self.assertEqual(cue['hy'],'学习汉语。')
+            b.editCue('mandarin-intro',0,'臺灣','Taiwan')
+            self.assertEqual(cue['hy'],'台湾')
+            self.assertEqual(cue['en'],'Taiwan')
+            b.flush()
+
     def test_chinese_fallback_and_workbook(self):
         cue={'start':0,'end':1,'hy':'你好，你好！','en':''}
         word={'surface':'你好','lemma':'你好','pinyin':'nǐ hǎo','meaning':'hello'}

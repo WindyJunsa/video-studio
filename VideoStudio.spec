@@ -6,9 +6,9 @@ datas=[(str(root/'ui'),'ui'),(str(root/'runtime'),'runtime')]
 for name in ('seed.json','starter-lessons.json','english-unit.json','google-domains.json','auto_download.js'):
     if (root/name).exists():datas.append((str(root/name),'.'))
 binaries=[];hiddenimports=[]
-for package in ('faster_whisper','ctranslate2','av','tokenizers','yt_dlp_ejs'):
+for package in ('faster_whisper','ctranslate2','av','tokenizers','yt_dlp_ejs','opencc'):
     d,b,h=collect_all(package);datas+=d;binaries+=b;hiddenimports+=h
-for package in ('yt-dlp','faster-whisper','ctranslate2','huggingface-hub'):
+for package in ('yt-dlp','faster-whisper','ctranslate2','huggingface-hub','opencc-python-reimplemented'):
     datas+=copy_metadata(package)
 a=Analysis([str(root/'app.py')],pathex=[str(root),str(root.parent/'.video-desktop-runtime')],
     binaries=binaries,datas=datas,hiddenimports=hiddenimports,

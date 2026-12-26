@@ -17,6 +17,49 @@ TRANS_SCHEMA=obj({'rows':array(ROW),'summary':STRING})
 TASK=obj({'prompt':STRING,'answer':STRING,'evidence':array(INT)})
 UNIT_SCHEMA=obj({'summary':STRING,'prediction':STRING,'culture':STRING,'level':STRING,'words':array(obj({'hy':STRING,'en':STRING,'example':STRING,'cueIndex':INT})), 'details':array(TASK),'inference':array(TASK),'sequence':array(obj({'event':STRING,'cueIndex':INT})),'dictation':array(INT),'shadow':array(INT),'grammar':array(TASK),'rewrite':STRING})
 
+from functools import lru_cache
+
+@lru_cache(maxsize=1)
+def _simplifier():
+    from opencc import OpenCC
+    return OpenCC('t2s')
+
+def simplified(text):
+    return _simplifier().convert(text) if text else text
+
+def simplify_cues(cues):
+    """Normalize all Mandarin inputs before fingerprinting, glossing or displaying."""
+    for cue in cues:
+        original=cue['hy']
+        text=simplified(original)
+        if original!=text:
+            cue.setdefault('sourceText',original)
+            cue['hy']=text
+            offset=0
+            for word in cue.get('words',[]):
+                surface=word['surface']
+                start=original.find(surface,offset)
+                if start>=0 and len(original)==len(text):
+                    offset=start+len(surface)
+                    word['surface']=text[start:offset]
+                else:
+                    word['surface']=simplified(surface)
+                if word.get('lemma'):word['lemma']=simplified(word['lemma'])
+    return cues
+
+def simplify_unit(value):
+    if isinstance(value,dict):return {key:simplify_unit(v) for key,v in value.items()}
+    if isinstance(value,list):return [simplify_unit(v) for v in value]
+    if isinstance(value,str) and re.search(r'[一-鿿]',value):return simplified(value)
+    return value
+
+def normalize_chinese_episode(ep):
+    if ep.get('language')!='zh':return
+    cues=simplify_cues(ep.get('cues',[]))
+    if ep.get('workbook'):
+        ep['workbook']=simplify_unit(ep['workbook'])
+        if ep.get('workbookFingerprint'):ep['workbookFingerprint']=fingerprint(cues)
+
 def fingerprint(cues):return hashlib.sha256(json.dumps([(c['start'],c['end'],c['hy']) for c in cues],ensure_ascii=False).encode()).hexdigest()
 def resolve_codex():
     return codex_executable()
@@ -46,7 +89,7 @@ def validate_chinese(result,cues,indices):
         for word in row['words']:
             surface=word['surface']
             pos=source.find(surface,offset)
-            if not surface.strip() or pos<0 or re.search(r'[^\W_]',source[offset:pos]) or not word['meaning'].strip() or not word['pinyin'].strip():
+            if not surface.strip() or pos<0 or re.search(r'[^\W_]',source[offset:pos]) or not word['meaning'].strip() or not word['pinyin'].strip() or re.search(r'[一-鿿]',word['pinyin']):
                 raise ValueError(f"Check segmentation and pinyin for line {row['index']+1}.")
             offset=pos+len(surface)
         if re.search(r'[^\W_]',source[offset:]):
@@ -56,7 +99,7 @@ def translate_chinese(cues,indices,work,cache,log,cancel,provider):
     prompt=('Translate every supplied Mandarin subtitle line into English. For each line segment the original text '
             'into natural words, preserving every character of each surface verbatim, in order, including repeats, '
             'names, numbers and foreign words. Skip punctuation and whitespace. Never convert between traditional and '
-            'simplified forms. Give each word a lemma, Mandarin pinyin with tone marks (copy foreign words if needed), '
+            'simplified forms. Give each word a lemma, Mandarin pinyin with tone marks only, with no Hanzi or English notes (copy foreign words if needed), '
             'and its short English meaning in context. Mark uncertain ASR honestly. Summarize the batch in English. '
             'Use only the supplied zero-based indices.\nTRANSCRIPT_DATA='+
             json.dumps([{'index':i,'zh':cues[i]['hy']} for i in indices],ensure_ascii=False))
@@ -179,6 +222,7 @@ def prepare(ep,proxy,log,checkpoint,cancel,session_cookies=None,website_fetcher=
     name='Chinese' if chinese else 'Armenian'
     engine=provider.label if provider else 'Codex'
     cues=ep.get('cues',[])
+    if chinese:simplify_cues(cues)
     retry_youtube=ep.get('youtubeVerificationRequired',False)
     from youtube_source import cached_audio
     skip_search=retry_youtube or bool(cached_audio(ep,work))
@@ -217,6 +261,7 @@ def prepare(ep,proxy,log,checkpoint,cancel,session_cookies=None,website_fetcher=
             raise
         if cancel.is_set():raise RuntimeError('Cancelled.')
         if not cues:raise ValueError(f'No {name} speech or captions were obtained.')
+        if chinese:simplify_cues(cues)
         ep.update(cues=cues,title=meta['title'],captionSource=kind)
         checkpoint({'cues':cues,'title':meta['title'],'captionSource':kind,'status':'Captions ready; generating translation and word meanings…'})
     if ep.get('externalEnglish'):
@@ -229,7 +274,8 @@ def prepare(ep,proxy,log,checkpoint,cancel,session_cookies=None,website_fetcher=
         work=work/provider.cache_id
         work.mkdir(exist_ok=True)
     stamp=fingerprint(cues);batch_summaries={};completed=0
-    report(log,'translate','Translating subtitles and word meanings',0,len(cues),'lines')
+    translation_label='Adding pinyin and English translations' if chinese else 'Translating subtitles and word meanings'
+    report(log,'translate',translation_label,0,len(cues),'lines')
     def batch(start):
         if cancel.is_set():raise RuntimeError('Cancelled. Captions and completed batches retained.')
         indices=list(range(start,min(start+24,len(cues))));cache=work/f'translation-{stamp[:12]}-{start}.json'
@@ -247,7 +293,7 @@ def prepare(ep,proxy,log,checkpoint,cancel,session_cookies=None,website_fetcher=
                     cue=cues[row['index']];cue.update(words=row['words'])
                     if not cue.get('enEdited'):cue['en']=row['en']
                 completed+=len(result['rows'])
-                report(log,'translate','Translating subtitles and word meanings',completed,len(cues),'lines')
+                report(log,'translate',translation_label,completed,len(cues),'lines')
                 checkpoint({'cues':json.loads(json.dumps(cues)),'status':f'Translated {completed}/{len(cues)} lines; workbook pending'})
         except BaseException:
             cancel.set()
@@ -263,12 +309,13 @@ def prepare(ep,proxy,log,checkpoint,cancel,session_cookies=None,website_fetcher=
     minimum=min(20,len({normalize(t) for c in cues for t in tokens(c['hy'])}))
     if chinese:
         minimum=min(20,len({w['surface'] for i in chosen for w in cues[i]['words']}))
-        prompt='The source language is Mandarin Chinese. All hy fields represent Chinese. Use Chinese examples, English explanations and Chinese writing tasks. Include pinyin in each vocabulary example. '+prompt
+        prompt='The source language is Mandarin Chinese. All hy fields represent Simplified Chinese. Use only Simplified Chinese for Chinese text, including examples and writing tasks. Give English explanations. Include pinyin in each vocabulary example. '+prompt
     if minimum<20:prompt+='\nThis short clip has limited vocabulary. Use '+str(minimum)+' distinct transcript vocabulary entries instead of 20, and only '+str(min(3,len(cues)))+' distinct chronological sequence events. Do not pad with invented source words.'
     unit=validate_unit(generate(prompt,UNIT_SCHEMA,work,log,cancel,provider,language),len(cues),chosen,minimum)
     allowed=set(chosen)
     for key in ['details','inference','grammar']:
         if any(i not in allowed for q in unit[key] for i in q['evidence']):raise ValueError('Workbook cited an unsupplied cue.')
+    if chinese:unit=simplify_unit(unit)
     unit['sourceNote']=f'Generated by {engine} from this transcript. AI draft. Check ASR and interpretations against the video.'
     save_json(work/'unit.json',unit)
     return {'cues':cues,'workbook':unit,'workbookFingerprint':stamp,'workbookRevision':uuid.uuid4().hex,'status':f'Ready · {engine}-generated unit and translations (reviewable AI draft)','preparationState':'ready'}

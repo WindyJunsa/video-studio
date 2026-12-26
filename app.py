@@ -9,7 +9,7 @@ from pathlib import Path
 from studio_paths import ROOT,DATA,default_proxy
 if sys.platform=='win32':sys.path.insert(0,str(ROOT.parent/'.video-desktop-runtime'))
 from core import parse_captions,align_english,save_json,video_id
-from pipeline import prepare,transcribe_audio
+from pipeline import prepare,transcribe_audio,simplified,simplify_cues,normalize_chinese_episode
 from preparation_progress import PREFIX,ProgressTracker
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from PySide6.QtCore import QObject,Slot,Signal,QUrl,QThread,QTimer,QLockFile
@@ -82,6 +82,7 @@ class Bridge(QObject):
         install_unit(self.data)
         update_watchlist(self.data)
         install_starters(self.data)
+        for episode in self.data['episodes']:normalize_chinese_episode(episode)
         self._published={ep['id']:self._fields(ep) for ep in self.data['episodes']}
         for ep in self.data['episodes']:
             if ep.get('preparationState') in ('running','queued'):
@@ -237,6 +238,7 @@ class Bridge(QObject):
         if self.busy(id):return False
         try:
             cues=parse_captions(Path(path).read_text(encoding='utf-8-sig'));ep=self.episode(id)
+            if ep.get('language')=='zh':simplify_cues(cues)
             if ep.get('language')=='en':
                 ep['cues']=cues;ep['captionSource']='Imported English subtitles';ep['preparationState']='ready';ep['youtubeVerificationRequired']=False
             elif lang=='en':
@@ -353,6 +355,7 @@ class Bridge(QObject):
         def work(ep,log,checkpoint,cancel):
             cues=transcribe_audio(path,log,cancel,language=language)
             if not cues:raise ValueError('No speech detected.')
+            if language=='zh':simplify_cues(cues)
             media='media-'+uuid.uuid4().hex+Path(path).suffix.lower();shutil.copy2(path,DATA/media)
             if language=='en':
                 return {'cues':cues,'localMedia':media,'mediaKind':'episode','mediaLabel':'Your local episode','captionSource':'Whisper English ASR draft','preparationState':'ready','status':'English transcription ready. Review ASR wording against the audio.'}
@@ -368,6 +371,7 @@ class Bridge(QObject):
             if self.busy(id):return
             if not hy.strip():raise ValueError('Subtitle text cannot be empty.')
             ep=self.episode(id);cue=ep['cues'][index]
+            if ep.get('language')=='zh':hy=simplified(hy)
             if cue['hy']!=hy and ep.get('language')!='en':
                 cue.pop('words',None);ep.pop('workbookFingerprint',None)
                 ep.update(preparationState='stale',status='Transcript changed. Regenerate the unit to refresh word meanings and exercises.')

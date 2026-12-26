@@ -27,7 +27,7 @@ The first launch uses Armenian. Later launches restore the last selected languag
 
 ## Accounts, privacy and preparation
 
-Click the logo to cycle through Armenian, English and Chinese. The Mandarin starter opens with an unprepared beginner video. Use Next step to fetch original Chinese captions, import a matching subtitle file or transcribe Mandarin using local Whisper. After preparation, hover or focus a word for pinyin and its English meaning. Chinese subtitles keep the source script. Review automated translations and segmentation against the recording.
+Click the logo to cycle through Armenian, English and Chinese. The Mandarin starter opens with an unprepared beginner video. Use Next step to fetch original Chinese captions, import a matching subtitle file or transcribe Mandarin using local Whisper. The player and transcript show Simplified Chinese, tone-marked pinyin and English on separate lines. OpenCC converts Traditional Chinese locally, including previously saved subtitles. Hover or focus a word for its contextual meaning. All nine activities remain available. Review automated translations and segmentation against the recording.
 
 Choose a lesson generator in Settings. It applies to new Armenian and Chinese preparation jobs. Existing workbooks stay available. Different providers use separate translation caches.
 
