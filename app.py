@@ -237,7 +237,8 @@ class Bridge(QObject):
     def importSubtitlePath(self,id,lang,path):
         if self.busy(id):return False
         try:
-            cues=parse_captions(Path(path).read_text(encoding='utf-8-sig'));ep=self.episode(id)
+            ep=self.episode(id)
+            cues=parse_captions(Path(path).read_text(encoding='utf-8-sig'),preserve_lines=ep.get('language')=='zh')
             if ep.get('language')=='zh':simplify_cues(cues)
             if ep.get('language')=='en':
                 ep['cues']=cues;ep['captionSource']='Imported English subtitles';ep['preparationState']='ready';ep['youtubeVerificationRequired']=False
@@ -373,7 +374,8 @@ class Bridge(QObject):
             ep=self.episode(id);cue=ep['cues'][index]
             if ep.get('language')=='zh':hy=simplified(hy)
             if cue['hy']!=hy and ep.get('language')!='en':
-                cue.pop('words',None);ep.pop('workbookFingerprint',None)
+                for field in ('words','sourceText','publisherPinyin','publisherEnglish'):cue.pop(field,None)
+                ep.pop('workbookFingerprint',None)
                 ep.update(preparationState='stale',status='Transcript changed. Regenerate the unit to refresh word meanings and exercises.')
             cue.update(hy=hy,en=en,enEdited=True);self.commit(id)
         except Exception as e:self.status.emit(str(e))

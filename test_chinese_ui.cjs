@@ -29,6 +29,7 @@ assert.equal(q('#lyrics-lines .pinyin').nextElementSibling.textContent,'Hello!')
 w.eval("tab='dictation';WatchView.update(0,0,true)");
 assert(!q('#lyrics-lines .pinyin'));
 w.eval("tab='before';WatchView.update(0,0,true)");
+assert.equal(w.eval("LearningModes.pinyin({publisherPinyin:'Nǐ hǎo!',words:[{surface:'你好',pinyin:'nǐ hǎo'}]})"),'Nǐ hǎo!');
 const words=q('#lines').querySelectorAll('.hy-word');
 assert.equal(words.length,2);
 words[1].focus();

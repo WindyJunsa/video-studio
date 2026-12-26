@@ -89,7 +89,7 @@ def retrieve(ep,work,proxy,log,cancel,transcribe,session_cookies=None,session_pr
                         from yt_dlp.networking import Request
                         with y.urlopen(Request(track['url'],headers=track.get('http_headers') or meta.get('http_headers') or {})) as response:
                             text=response.read().decode('utf-8')
-                        cues=parse_captions(text)
+                        cues=parse_captions(text,preserve_lines=language=='zh')
                         if cues:
                             (work/('source.'+track['ext'])).write_text(text,encoding='utf-8')
                             return cues,meta,kind

@@ -72,7 +72,9 @@ const LearningModes=(()=>{
   let media=q('#english-media-label');if(!media){media=document.createElement('p');media.id='english-media-label';media.className='muted';q('.screen').before(media);}media.hidden=!en;media.textContent=en?current.mediaLabel||'English video':'';
  }
  function pinyin(cue){
-  if(mode!=='zh'||!cue?.words?.length)return '';
+  if(mode!=='zh')return '';
+  if(cue?.publisherPinyin)return cue.publisherPinyin;
+  if(!cue?.words?.length)return '';
   let out='',offset=0;
   for(const word of cue.words){
    if(!word.surface||!word.pinyin)return '';

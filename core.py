@@ -5,7 +5,7 @@ def timestamp(s):
     parts=s.replace(',','.').split(':')
     return sum(float(v)*60**i for i,v in enumerate(reversed(parts)))
 
-def parse_captions(text):
+def parse_captions(text,*,preserve_lines=False):
     text=text.lstrip('\ufeff').replace('\r','')
     if text.lstrip().startswith('{'):
         obj=json.loads(text)
@@ -19,7 +19,7 @@ def parse_captions(text):
             for i,line in enumerate(lines):
                 m=re.match(r'([\d:.,]+)\s*-->\s*([\d:.,]+)',line)
                 if m:
-                    body=html.unescape(re.sub('<[^>]+>','',' '.join(lines[i+1:])))
+                    body=html.unescape(re.sub('<[^>]+>','',('\n' if preserve_lines else ' ').join(lines[i+1:])))
                     rows.append({'start':timestamp(m[1]),'end':timestamp(m[2]),'hy':body});break
     result=[]
     for row in rows:

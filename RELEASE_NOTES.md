@@ -1,3 +1,8 @@
+Chinese caption repair
+
+- Recognize publisher tracks containing both writing systems, pinyin and an English translation in one timed block.
+- Keep one Simplified Chinese line and use the supplied pronunciation and translation. Existing lessons are repaired when opened, preserving timestamps, saved answers and English edits.
+
 Simplified Chinese, pinyin and English subtitles
 
 - Read three synchronized lines in the player and transcript. Chinese characters appear in simplified form, followed by tone-marked pinyin and English.

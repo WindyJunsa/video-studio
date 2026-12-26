@@ -116,6 +116,23 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(cue['en'],'Taiwan')
             b.flush()
 
+    def test_publisher_caption_repair(self):
+        text='我爱你。\\n我愛你。\\nWǒ ài nǐ.\\nI love you.'.replace('\\n','\n')
+        raw='1\n00:00:00,000 --> 00:00:02,000\n'+text
+        cues=app.parse_captions(raw,preserve_lines=True)
+        p.simplify_cues(cues)
+        self.assertEqual(cues[0]['hy'],'我爱你。')
+        self.assertEqual(cues[0]['publisherPinyin'],'Wǒ ài nǐ.')
+        self.assertEqual(cues[0]['en'],'I love you.')
+        cue=dict(hy=p.simplified(text),en='My edit',enEdited=True,
+                 words=[dict(surface=s) for s in ['我','爱','你','我','爱','你','Wǒ']])
+        p.simplify_cues([cue])
+        self.assertEqual(cue['hy'],'我爱你。')
+        self.assertEqual(cue['en'],'My edit')
+        self.assertEqual(len(cue['words']),3)
+        self.assertEqual(p.simplify_cues([dict(hy='好！\n好！')])[0]['hy'],'好！\n好！')
+        self.assertEqual(p.simplify_cues([dict(hy='你好。\n再见。')])[0]['hy'],'你好。\n再见。')
+
     def test_chinese_fallback_and_workbook(self):
         cue={'start':0,'end':1,'hy':'你好，你好！','en':''}
         word={'surface':'你好','lemma':'你好','pinyin':'nǐ hǎo','meaning':'hello'}

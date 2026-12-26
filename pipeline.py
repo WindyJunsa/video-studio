@@ -27,6 +27,36 @@ def _simplifier():
 def simplified(text):
     return _simplifier().convert(text) if text else text
 
+def split_study_caption(cue,original,text):
+    """Handle stacked publisher tracks without deduplicating actual dialogue."""
+    if '\n' not in text:return
+    lines=[line.strip() for line in text.splitlines() if line.strip()]
+    if not lines or not re.search(r'[一-鿿]',lines[0]):return
+    raw=[line.strip() for line in original.splitlines() if line.strip()]
+    paired=len(lines)>1 and lines[1]==lines[0]
+    tail=lines[2 if paired else 1:]
+    has_reading=bool(tail and re.search(r'[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]',tail[0],re.I))
+    if any(re.search(r'[一-鿿]',line) for line in tail):return
+    # Identical lines may be intentional. Only collapse equivalent scripts
+    # or a recognized annotated caption with a separate pronunciation.
+    if not has_reading and not (paired and raw[0]!=raw[1]):return
+    cue.setdefault('sourceText',original)
+    cue['hy']=lines[0]
+    if has_reading:cue['publisherPinyin']=tail.pop(0)
+    if tail and not cue.get('enEdited'):
+        cue['en']=' '.join(tail)
+        cue['publisherEnglish']=True
+    if 'words' in cue:
+        # Older units contain glosses for all four lines. Keep the first
+        # line's tokens in order, including repeated words within the sentence.
+        offset=0
+        for i,word in enumerate(cue['words']):
+            start=cue['hy'].find(word['surface'],offset)
+            if start<0:
+                cue['words']=cue['words'][:i]
+                break
+            offset=start+len(word['surface'])
+
 def simplify_cues(cues):
     """Normalize all Mandarin inputs before fingerprinting, glossing or displaying."""
     for cue in cues:
@@ -45,6 +75,7 @@ def simplify_cues(cues):
                 else:
                     word['surface']=simplified(surface)
                 if word.get('lemma'):word['lemma']=simplified(word['lemma'])
+        split_study_caption(cue,original,text)
     return cues
 
 def simplify_unit(value):
@@ -291,7 +322,7 @@ def prepare(ep,proxy,log,checkpoint,cancel,session_cookies=None,website_fetcher=
                 start,result=done.result();batch_summaries[start]=result['summary']
                 for row in result['rows']:
                     cue=cues[row['index']];cue.update(words=row['words'])
-                    if not cue.get('enEdited'):cue['en']=row['en']
+                    if not cue.get('enEdited') and not cue.get('publisherEnglish'):cue['en']=row['en']
                 completed+=len(result['rows'])
                 report(log,'translate',translation_label,completed,len(cues),'lines')
                 checkpoint({'cues':json.loads(json.dumps(cues)),'status':f'Translated {completed}/{len(cues)} lines; workbook pending'})
