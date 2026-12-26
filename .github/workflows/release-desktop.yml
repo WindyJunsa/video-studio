@@ -6,8 +6,32 @@ on:
     paths: ['.github/workflows/release-desktop.yml', 'RELEASE_NOTES.md']
 permissions:
   contents: read
+env:
+  RELEASE_TAG: v1.1.${{ github.run_number }}
 jobs:
+  draft:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      release_id: ${{ steps.create.outputs.release_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create a draft for the verified packages
+        id: create
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+            -f tag_name="$RELEASE_TAG" -f target_commitish="$GITHUB_SHA" \
+            -f name="Video Studio $RELEASE_TAG" -F draft=true \
+            -F body=@RELEASE_NOTES.md --jq .id)
+          [[ "$id" =~ ^[0-9]+$ ]]
+          echo "release_id=$id" >> "$GITHUB_OUTPUT"
   build:
+    needs: draft
+    permissions:
+      contents: write
     name: Build ${{ matrix.name }}
     strategy:
       fail-fast: false
@@ -26,6 +50,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -56,43 +82,37 @@ jobs:
       - name: Export complete source package
         if: runner.os == 'Windows'
         run: python export_macos_sources.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: VideoStudio-${{ matrix.name }}
-          path: dist/VideoStudio-${{ matrix.name }}.zip
-          compression-level: 0
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: runner.os == 'Windows'
-        with:
-          name: VideoStudio-source
-          path: dist/VideoStudio-source.zip
-          if-no-files-found: error
-      - name: Save test evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: checks-${{ matrix.name }}
-          path: |
-            build-cache/*check.json
-            macos-ui-check/
-            windows-ui-check/
-          if-no-files-found: ignore
+      - name: Upload verified ZIPs directly to the draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ needs.draft.outputs.release_id }}
+          PLATFORM: ${{ matrix.name }}
+        run: |
+          set -euo pipefail
+          files=("VideoStudio-$PLATFORM.zip")
+          if [[ "$PLATFORM" == Windows-x64 ]]; then files+=(VideoStudio-source.zip); fi
+          for file in "${files[@]}"; do
+            curl --fail-with-body --silent --show-error --output /dev/null \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/zip" \
+              --data-binary "@dist/$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$file"
+          done
   publish:
-    needs: build
+    needs: [draft, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: VideoStudio-*
-          path: release-files
-          merge-multiple: true
-      - name: Publish versioned downloads in this private repository
+      - name: Confirm all four assets and publish the draft
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: v1.1.${{ github.run_number }}
+          RELEASE_ID: ${{ needs.draft.outputs.release_id }}
         run: |
-          gh release create "$RELEASE_TAG" release-files/*.zip --target "$GITHUB_SHA" --title "Video Studio $RELEASE_TAG" --notes-file RELEASE_NOTES.md
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
+          gh api "$api" | jq -e --arg sha "$GITHUB_SHA" --arg tag "$RELEASE_TAG" '
+            .draft and .target_commitish == $sha and .tag_name == $tag and
+            ([.assets[] | select(.size > 0 and .state == "uploaded") | .name] | sort) ==
+            ["VideoStudio-Windows-x64.zip","VideoStudio-macOS-arm64.zip","VideoStudio-macOS-x86_64.zip","VideoStudio-source.zip"]'
+          gh api --method PATCH "$api" -F draft=false --jq .html_url
