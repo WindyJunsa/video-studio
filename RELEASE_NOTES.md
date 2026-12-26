@@ -1,4 +1,9 @@
-Prepared starter lessons and performance update
+Mandarin Chinese and lesson providers
+
+- Click the logo to switch between Armenian, English and Chinese. Each watchlist remembers the selected video.
+- Prepare the beginner Mandarin video or add your own. Chinese supports original captions, local speech recognition, English translation, pinyin hover and video exercises.
+- Select ChatGPT, Gemini, Grok or Claude in Settings. Gemini, Grok and Claude support guided personal chats or automatic generation with a user-supplied API key. Each language uses the same teaching instructions across providers.
+- API keys last for one session. API usage may incur charges. English captions require no model.
 
 - Banakum Season 1 Episode 1 includes the same 666 subtitle lines, contextual meanings, translations, and generated workbook as the command-launch app.
 - Friends Unit 4 includes the same 359 subtitle lines and supplied textbook activities. Neither starter needs preparation again.

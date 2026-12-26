@@ -23,7 +23,7 @@ def cached_audio(ep,work):
 
 def retrieve(ep,work,proxy,log,cancel,transcribe,session_cookies=None,session_provider=None):
     import yt_dlp
-    language=ep.get('language','hy');name='English' if language=='en' else 'Armenian'
+    language=ep.get('language','hy');name={'hy':'Armenian','en':'English','zh':'Chinese'}[language]
     audio_record=work/'audio-source.json'
     cached=cached_audio(ep,work)
     if cached:

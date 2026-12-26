@@ -58,7 +58,7 @@ const WatchView=(()=>{
   if(rebuild){
    windowStart=Math.max(0,reference-15);windowEnd=Math.min(current.cues.length,windowStart+60);lastMode=mode;
    q('#lyrics-lines').innerHTML=masked?'<p class="lyrics-empty">Listen first. Reveal the transcript in the exercise below.</p>':current.cues.length?current.cues.slice(windowStart,windowEnd).map((c,n)=>{
-    const j=windowStart+n;return `<article class="lyric" data-lyric="${j}"><button class="lyric-time" data-lyric-seek="${j}" aria-label="Replay subtitle at ${time(c.start)}">${time(c.start)}</button><p lang="${LearningModes.isEnglish()?'en':'hy'}">${LearningModes.markup(c.hy,j)}</p><p class="lyric-english"${english?'':' hidden'}>${esc(c.en||'Translation not prepared')}</p></article>`;
+    const j=windowStart+n;return `<article class="lyric" data-lyric="${j}"><button class="lyric-time" data-lyric-seek="${j}" aria-label="Replay subtitle at ${time(c.start)}">${time(c.start)}</button><p lang="${current.language||'hy'}">${LearningModes.markup(c.hy,j)}</p><p class="lyric-english"${english?'':' hidden'}>${esc(c.en||'Translation not prepared')}</p></article>`;
    }).join(''):'<p class="lyrics-empty">Prepare this episode to show its timed subtitles here.</p>';
    q('#lyrics-lines').querySelectorAll('[data-lyric-seek]').forEach(b=>b.onclick=()=>{follow=true;followLabel();seekCue(+b.dataset.lyricSeek);});
   }

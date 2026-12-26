@@ -38,7 +38,7 @@ class StarterReleaseTests(unittest.TestCase):
         self.assertEqual(blank['answers'], {'note': 'keep'})
         self.assertEqual(len(blank['cues']), 359)
         self.assertEqual(data['learningView']['language'], 'en')
-        self.assertEqual(data['episodes'][2]['cues'], ['keep'])
+        self.assertEqual(next(ep for ep in data['episodes'] if ep['id']=='mine')['cues'], ['keep'])
         blank['cues'] = []
         self.assertFalse(install_starters(data))
         self.assertEqual(blank['cues'], [])

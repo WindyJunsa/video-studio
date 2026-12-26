@@ -23,6 +23,27 @@ from english import install_unit,prepare_english
 from library_updates import update_watchlist
 from starter_content import install_starters
 from chatgpt_connection import ChatGPTConnection
+from providers import CHOICES, NAMES, MODELS, Provider, manual_dialog
+LANG_NAMES={'hy':'Armenian','en':'English','zh':'Chinese'}
+
+class ManualRequests(QObject):
+    requested=Signal(object)
+    def __init__(self,window):
+        super().__init__()
+        self.window=window
+        self.requested.connect(self.show)
+    @Slot(object)
+    def show(self,request):
+        manual_dialog(self.window,request)
+    def ask(self,name,prompt,schema,cancel):
+        done=threading.Event()
+        request={'args':(name,prompt,schema,cancel,done)}
+        self.requested.emit(request)
+        while not done.wait(.2):
+            if cancel.is_set():raise RuntimeError('Cancelled.')
+        if 'result' not in request:raise RuntimeError('Cancelled. Saved completed batches.')
+        return request['result']
+
 STATE=DATA/'library.json'
 CONFIG=DATA/'settings.json'
 def proxy_address():
@@ -45,6 +66,12 @@ class Bridge(QObject):
     def __init__(self,window,read_only=False):
         super().__init__();self.window=window;self.read_only=read_only;self.jobs=[];self.queue=[];self.running_id=None;self.download_windows=[]
         self.pending_chatgpt=[]
+        self.manual=ManualRequests(window)
+        self.keys={}
+        config=json.loads(CONFIG.read_text(encoding='utf-8')) if CONFIG.exists() else {}
+        self.provider=config.get('lessonProvider','chatgpt')
+        if self.provider not in CHOICES:self.provider='chatgpt'
+        self.models=config.get('lessonModels',{})
         self.account=getattr(window,'chatgpt',None)
         if self.account:
             self.account.changed.connect(self.chatgptChanged.emit)
@@ -74,6 +101,49 @@ class Bridge(QObject):
         changes={key:ep[key] for key,value in fields.items() if previous.get(key)!=value}
         removed=list(previous.keys()-fields.keys());self._published[id]=fields
         if changes or removed:self.episodeChanged.emit(json.dumps({'id':id,'changes':changes,'removed':removed},ensure_ascii=False,separators=(',',':')))
+    @Slot(result=str)
+    def lessonProvider(self):
+        name=self.provider.split('-')[0]
+        return json.dumps({'choice':self.provider,'hasKey':name in self.keys,
+                           'model':self.models.get(name,MODELS.get(name,''))})
+    def saveProvider(self):
+        if self.read_only:return
+        config=json.loads(CONFIG.read_text(encoding='utf-8')) if CONFIG.exists() else {}
+        config.update(lessonProvider=self.provider,lessonModels=self.models)
+        save_json(CONFIG,config)
+    @Slot(str,result=bool)
+    def setLessonProvider(self,choice):
+        if choice not in CHOICES or self.jobs or self.queue or self.pending_chatgpt or (self.account and self.account.state.get('state') in ('waiting','connecting')):
+            self.status.emit('Finish preparation or cancel sign-in before switching providers.')
+            return False
+        self.provider=choice
+        self.saveProvider()
+        return True
+    @Slot(result=bool)
+    def configureLessonKey(self):
+        from PySide6.QtWidgets import QLineEdit
+        import re
+        if not self.provider.endswith('-api') or self.jobs or self.queue:return False
+        name=self.provider.split('-')[0]
+        model,ok=QInputDialog.getText(self.window,NAMES[name]+' API','Model ID',text=self.models.get(name,MODELS[name]))
+        if not ok:return False
+        if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,99}',model.strip()):
+            self.status.emit('Enter a valid model ID.');return False
+        key,ok=QInputDialog.getText(self.window,NAMES[name]+' API','Personal API key for this session. API usage may incur charges.',QLineEdit.EchoMode.Password)
+        if not ok or not key.strip():return False
+        self.keys[name]=key.strip()
+        self.models[name]=model.strip()
+        self.saveProvider()
+        return True
+    @Slot(result=bool)
+    def forgetLessonKey(self):
+        if self.jobs or self.queue:return False
+        self.keys.pop(self.provider.split('-')[0],None)
+        return True
+    def generationOptions(self):
+        if self.provider=='chatgpt':return {}
+        name=self.provider.split('-')[0]
+        return {'provider':Provider(self.provider,self.manual.ask,proxy_address(),self.keys.get(name,''),self.models.get(name,''))}
     @Slot(result=str)
     def chatgptState(self):return json.dumps(self.account.state if self.account else {'connected':False,'state':'disconnected'})
     @Slot()
@@ -113,7 +183,7 @@ class Bridge(QObject):
         ep=self.episode(id);language=ep.get('language','hy')
         prefs=self.data.setdefault('learningView',{})
         prefs['language']=language;prefs.setdefault('episodes',{})[language]=id
-        if self.window:self.window.setWindowTitle('Video Studio · '+('English' if language=='en' else 'Armenian'))
+        if self.window:self.window.setWindowTitle('Video Studio · '+LANG_NAMES[language])
         self.save_timer.start(400)
     @Slot()
     def configureProxy(self):
@@ -152,7 +222,7 @@ class Bridge(QObject):
     def add(self,url,title,language=None):
         try:
             language=language or self.data.get('learningView',{}).get('language','hy')
-            if language not in ('hy','en'):raise ValueError('Unsupported learning language.')
+            if language not in LANG_NAMES:raise ValueError('Unsupported learning language.')
             id=uuid.uuid4().hex
             self.data['episodes'].append({'id':id,'language':language,'videoId':video_id(url),'title':title or 'New episode','cues':[],'status':'Subtitles not prepared','answers':{}})
             self.commit();self.prepareEpisode(id)
@@ -170,11 +240,11 @@ class Bridge(QObject):
             if ep.get('language')=='en':
                 ep['cues']=cues;ep['captionSource']='Imported English subtitles';ep['preparationState']='ready';ep['youtubeVerificationRequired']=False
             elif lang=='en':
-                if not ep['cues']:raise ValueError('Import Armenian subtitles first.')
+                if not ep['cues']:raise ValueError('Import the original subtitles first.')
                 align_english(ep['cues'],cues)
                 for cue in ep['cues']:cue['enEdited']=bool(cue.get('en'))
             else:
-                ep['cues']=cues;ep['captionSource']='Imported Armenian subtitles';ep.pop('workbookFingerprint',None)
+                ep['cues']=cues;ep['captionSource']='Imported '+LANG_NAMES[ep.get('language','hy')]+' subtitles';ep.pop('workbookFingerprint',None)
                 ep['preparationState']='stale'
             ep['status']='Imported subtitles — verify timing and wording';self.commit(id)
             if lang!='en' and ep.get('language')!='en':self.prepareEpisode(id)
@@ -218,7 +288,7 @@ class Bridge(QObject):
         def failed(error):
             action=error.startswith('ACTION_REQUIRED:')
             if action and 'youtube' in error.lower():self.episode(id)['youtubeVerificationRequired']=True
-            state='cancelled' if getattr(worker,'cancel_requested',False) else 'needs-action' if action else 'failed'
+            state='cancelled' if getattr(worker,'cancel_requested',False) or error.startswith('Cancelled.') else 'needs-action' if action else 'failed'
             terminal(state)
             self.episode(id).update(preparationState=state,status=error.removeprefix('ACTION_REQUIRED: ') if action else 'Preparation stopped: '+error);self.commit(id);progress(error)
         def done(result):
@@ -242,13 +312,19 @@ class Bridge(QObject):
             provider=self.window.youtube_session.download_context if self.window else None
             self.job(id,lambda ep,log,checkpoint,cancel:prepare_english(ep,proxy_address(),log,checkpoint,cancel,session_provider=provider))
             return
-        if self.account and not self.account.state.get('connected'):
+        if self.provider.endswith('-api') and self.provider.split('-')[0] not in self.keys:
+            name=NAMES[self.provider.split('-')[0]]
+            self.episode(id).update(status='Set your '+name+' API key in Settings for this session, then retry.',preparationState='needs-action')
+            self.commit(id)
+            self.status.emit(self.episode(id)['status'])
+            return
+        if self.provider=='chatgpt' and self.account and not self.account.state.get('connected'):
             if id not in self.pending_chatgpt:self.pending_chatgpt.append(id)
             self.status.emit('Connect ChatGPT to prepare translations and this episode’s learning unit.')
             self.chatgptRequired.emit();return
         from youtube_source import needs_verification
         if needs_verification(self.episode(id).get('status','')):self.episode(id)['youtubeVerificationRequired']=True
-        options={}
+        options=self.generationOptions()
         if self.window:options['session_provider']=self.window.youtube_session.download_context
         if self.window:options['website_fetcher']=self.window.auto_subtitles.fetch
         self.job(id,lambda ep,log,checkpoint,cancel:prepare(ep,proxy_address(),log,checkpoint,cancel,**options))
@@ -256,12 +332,14 @@ class Bridge(QObject):
     def downloadSubtitles(self,id):self.prepareEpisode(id)
     @Slot(str)
     def findCommunitySubtitles(self,id):
+        if self.episode(id).get('language','hy')!='hy':return
+        options=self.generationOptions()
         def work(ep,log,checkpoint,cancel):
             from subtitle_sources import discover_amara
             result=discover_amara(ep,proxy_address(),log,cancel,DATA/'preparation'/ep['id'])
             if not result:return {'status':'No matching published Amara Armenian/English tracks found. Try the listed sources or import SRT/VTT.','preparationState':'idle'}
             checkpoint(result);ep.update(result)
-            if ep.get('cues'):return prepare(ep,proxy_address(),log,checkpoint,cancel)
+            if ep.get('cues'):return prepare(ep,proxy_address(),log,checkpoint,cancel,**options)
             if not result.get('externalEnglish'):return dict(result,status='A matching community entry exists, but its subtitle download is unavailable. See subtitle sources.',preparationState='needs-armenian')
             return dict(result,status='English community subtitles downloaded. Armenian captions or ASR are still needed.',preparationState='needs-armenian')
         self.job(id,work)
@@ -269,6 +347,7 @@ class Bridge(QObject):
     def transcribe(self,id):
         if self.busy(id):return
         language=self.episode(id).get('language','hy')
+        options=self.generationOptions() if language!='en' else {}
         path,_=QFileDialog.getOpenFileName(self.window,'Choose your video/audio file for transcription','','Media (*.mp4 *.webm *.mkv *.mp3 *.wav *.m4a *.ogg)')
         if not path:return
         def work(ep,log,checkpoint,cancel):
@@ -277,9 +356,9 @@ class Bridge(QObject):
             media='media-'+uuid.uuid4().hex+Path(path).suffix.lower();shutil.copy2(path,DATA/media)
             if language=='en':
                 return {'cues':cues,'localMedia':media,'mediaKind':'episode','mediaLabel':'Your local episode','captionSource':'Whisper English ASR draft','preparationState':'ready','status':'English transcription ready. Review ASR wording against the audio.'}
-            value={'cues':cues,'localMedia':media,'workbookFingerprint':None,'captionSource':'Whisper Armenian ASR draft','status':'ASR saved; preparing translation and workbook'}
+            value={'cues':cues,'localMedia':media,'workbookFingerprint':None,'captionSource':'Whisper '+LANG_NAMES[language]+' ASR draft','status':'ASR saved; preparing translation and workbook'}
             checkpoint(value);ep.update(value)
-            return dict(prepare(ep,proxy_address(),log,checkpoint,cancel),localMedia=media)
+            return dict(prepare(ep,proxy_address(),log,checkpoint,cancel,**options),localMedia=media)
         self.job(id,work)
     @Slot(str)
     def translate(self,id):self.prepareEpisode(id)
@@ -361,7 +440,7 @@ def main():
     lock=QLockFile(str(DATA/('diagnostic.lock' if diagnostic and not saved_profile else 'studio.lock')));lock.setStaleLockTime(0)
     if not lock.tryLock(0):
         client=QLocalSocket();client.connectToServer('ArmenianVideoStudio');client.waitForConnected(500);client.write(b'login' if '--login' in sys.argv else b'activate');client.waitForBytesWritten(500);return
-    window=QMainWindow();window.setWindowTitle('Video Studio · Armenian & English');window.setWindowIcon(app.windowIcon());window.resize(1380,960)
+    window=QMainWindow();window.setWindowTitle('Video Studio · Armenian · English · Chinese');window.setWindowIcon(app.windowIcon());window.resize(1380,960)
     instance_server=QLocalServer(window)
     if not diagnostic:
         QLocalServer.removeServer('ArmenianVideoStudio');instance_server.listen('ArmenianVideoStudio')
@@ -418,7 +497,9 @@ def main():
     server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT/'ui')));threading.Thread(target=server.serve_forever,daemon=True).start()
     window.chatgpt=ChatGPTConnection(window,diagnostic=diagnostic)
     bridge=Bridge(window,read_only=diagnostic);channel=QWebChannel();channel.registerObject('studio',bridge);view.page().setWebChannel(channel)
-    if '--english' in sys.argv or (diagnostic and '--verify-english' in sys.argv):
+    if '--chinese' in sys.argv:
+        bridge.data['learningView']={'language':'zh','episodes':{'zh':'mandarin-intro'}}
+    elif '--english' in sys.argv or (diagnostic and '--verify-english' in sys.argv):
         bridge.data['learningView']={'language':'en','episodes':{'en':'english-friends-unit-4'}}
     window.youtube_session.primaryReturned.connect(bridge.resumeYouTubePreparation)
     if diagnostic and '--preview-series' in sys.argv:

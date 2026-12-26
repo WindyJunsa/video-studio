@@ -7,6 +7,15 @@ REVISION = 'prepared-starters-2026-11-28-v1'
 
 
 def install_starters(data):
+    # Keep an existing learner's video, captions, answers and selection on upgrade.
+    if not any(ep.get('language')=='zh' for ep in data['episodes']):
+        data['episodes'].insert(next((i for i,e in enumerate(data['episodes']) if e.get('language')=='en'),len(data['episodes'])), {
+            'id':'mandarin-intro','language':'zh','videoId':'oaA5N6Wso_o',
+            'title':'认识一下 · Introducing yourself','genre':'Beginner Mandarin',
+            'channel':'Chinese Comprehensible Input #1',
+            'learningNote':'Listen for names, languages and likes. Prepare the video or add your own Mandarin video.',
+            'cues':[],'answers':{},'preparationState':'idle','status':'Ready to prepare Chinese subtitles.'})
+
     if REVISION in data.get('appliedUpdates', []):
         return False
     starters = json.loads((ROOT / 'starter-lessons.json').read_text(encoding='utf-8'))

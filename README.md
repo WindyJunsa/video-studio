@@ -1,6 +1,6 @@
 # Video Studio
 
-Learn Armenian and English through video, synchronized subtitles, and practice. Click the logo to switch languages. Settings are at the bottom left; click outside Settings to close it. The preparation guide can be hidden.
+Learn Armenian, English and Mandarin Chinese through video, synchronized subtitles, and practice. Click the logo to switch languages. Settings are at the bottom left; click outside Settings to close it. The preparation guide can be hidden.
 
 ## Download
 
@@ -23,11 +23,19 @@ Python, Qt, Node, Codex and the ASR runtime are included in the app packages. No
 
 The two prepared examples are identical across source, Windows, and Mac packages. Updating fills older empty copies while preserving existing transcripts, custom videos, answers, and already-prepared episodes. No personal answers or accounts are shipped.
 
-The first launch uses Armenian. Later launches restore the last selected language and episode. Both languages can add videos. New English videos get English subtitles and transcript-based practice; they do not inherit the Friends textbook or an Armenian dictionary.
+The first launch uses Armenian. Later launches restore the last selected language and episode. All three languages support adding videos. New English videos get English subtitles and transcript-based practice; they do not inherit the Friends textbook or an Armenian dictionary.
 
 ## Accounts, privacy and preparation
 
-YouTube sign-in and your own ChatGPT account are separate sections in Settings. ChatGPT generation uses that account's eligibility and usage allowance. It supports ChatGPT sign-in, not arbitrary providers' consumer subscriptions. Armenian generation sends the selected transcript to OpenAI; local Whisper ASR downloads a model on first use. Prepared starter lessons do not require generation or a ChatGPT sign-in.
+Click the logo to cycle through Armenian, English and Chinese. The Mandarin starter opens with an unprepared beginner video. Use Next step to fetch original Chinese captions, import a matching subtitle file or transcribe Mandarin using local Whisper. After preparation, hover or focus a word for pinyin and its English meaning. Chinese subtitles keep the source script. Review automated translations and segmentation against the recording.
+
+Choose a lesson generator in Settings. It applies to new Armenian and Chinese preparation jobs. Existing workbooks stay available. Different providers use separate translation caches.
+
+- **ChatGPT** uses the existing account connection and Codex allowance.
+- **Gemini, Grok or Claude personal** opens a guided exchange. Copy each prompt into a fresh chat, then paste the full JSON answer back into the app. Use text only and leave tools off. Long episodes can require many exchanges. A consumer chat receives the teacher instructions as part of the pasted message.
+- **Gemini, Grok or Claude API** uses your own API access. Choose Set model and API key, confirm the model ID and enter your key. The app remembers the provider and model. Enter the key again after closing the app. API usage can cost money. Automatic preparation sends the video title and transcript to your selected provider. No YouTube cookies or account credentials are included in the lesson prompt.
+
+The same teaching instructions and workbook tasks are used across providers for each language. English videos require no model. YouTube sign-in is separate. Whisper downloads a model on first use and processes recordings locally.
 
 Video playback and new subtitle downloads require internet access. Set a local HTTP proxy in Settings if needed; Windows defaults to port 7897, Mac to a direct connection. Download failures caused by provider verification still require the user's verification step.
 

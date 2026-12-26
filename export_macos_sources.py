@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 
 def main():
-    names=['app.py','core.py','pipeline.py','preparation_progress.py','english.py','library_updates.py',
+    names=['app.py','core.py','pipeline.py','providers.py','preparation_progress.py','english.py','library_updates.py',
         'studio_paths.py','chatgpt_rpc.py','chatgpt_connection.py','desktop_check.py','session.py',
         'auto_subtitles.py','downloader.py','youtube_source.py','subtitle_sources.py',
         'seed.json','starter-lessons.json','starter_content.py','english-unit.json','google-domains.json','auto_download.js',
