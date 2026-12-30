@@ -67,6 +67,13 @@ class StarterReleaseTests(unittest.TestCase):
         self.assertEqual(len(data['episodes']),4)
         self.assertEqual(data['episodes'][0]['answers']['note'],'kept')
 
+    def test_tutu_upgrade_preserves_picture_answers(self):
+        data={'episodes':[dict(id='tutu-01',videoId='JslvsIDoBpc',language='zh',answers={'note':'keep'})],
+              'appliedUpdates':['tutu-scenes-v1']}
+        install_starters(data)
+        self.assertEqual(data['episodes'][0]['videoId'],'duhN1z0StM4')
+        self.assertEqual(next(e for e in data['episodes'] if e['id']=='tutu-picture-v1')['answers']['note'],'keep')
+
     def test_new_english_video_keeps_the_textbook_separate(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(studio, 'STATE', Path(directory)/'library.json'):
             bridge = studio.Bridge(None)

@@ -23,7 +23,7 @@ def main():
         executable = app / 'Contents/MacOS/VideoStudio'
         reports = []
         env = os.environ.copy(); env['VIDEO_STUDIO_DATA_DIR'] = str(root/'learner-data')
-        for language, expected in [('hy', 'Banakum'), ('en', 'The One Where No One'), ('zh', 'Who’s in the picture?')]:
+        for language, expected in [('hy', 'Banakum'), ('en', 'The One Where No One'), ('zh', 'Who’s at the door?')]:
             command = [str(executable), '--screenshot','--quick-check']
             if language == 'en':
                 command.append('--english')

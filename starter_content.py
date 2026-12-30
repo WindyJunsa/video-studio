@@ -17,9 +17,16 @@ def install_starters(data):
             'cues':[],'answers':{},'preparationState':'idle','status':'Ready to prepare Chinese subtitles.'})
 
     installed=False
-    cartoon_revision='tutu-scenes-v1'
+    cartoon_revision='tutu-scenes-v2'
     if cartoon_revision not in data.get('appliedUpdates',[]):
         lessons=json.loads((ROOT/'tutu-lessons.json').read_text(encoding='utf-8'))['episodes']
+        # Keep the former picture lesson, including any personal answers,
+        # under its own ID when upgrading from version 1.1.6.
+        for old in data['episodes']:
+            if old['id']=='tutu-01' and old.get('videoId')=='JslvsIDoBpc':
+                old['id']='tutu-picture-v1'
+                old['title']='Extra · Who’s in the picture?'
+                old['status']='Archived scene. The YouTube player may be unavailable for this video.'
         existing_ids={ep['id'] for ep in data['episodes']}
         first_zh=next(i for i,ep in enumerate(data['episodes']) if ep.get('language')=='zh')
         data['episodes'][first_zh:first_zh]=[ep for ep in lessons if ep['id'] not in existing_ids]

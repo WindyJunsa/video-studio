@@ -3,30 +3,141 @@
     {
       "id": "tutu-01",
       "language": "zh",
-      "videoId": "JslvsIDoBpc",
-      "title": "图图 01 · Who’s in the picture?",
+      "videoId": "duhN1z0StM4",
+      "title": "图图 01 · Who’s at the door?",
       "series": "大耳朵图图 · Big Ear Tutu",
       "channel": "大耳朵图图官方频道",
-      "genre": "Season 1 · Ep. 20 · A1",
-      "sourceUrl": "https://www.youtube.com/watch?v=JslvsIDoBpc",
+      "genre": "Season 1 · Ep. 24 · A1",
+      "sourceUrl": "https://www.youtube.com/watch?v=duhN1z0StM4",
       "scene": {
-        "start": 107.5,
-        "end": 124.9
+        "start": 114.5,
+        "end": 132.5
       },
       "cues": [
         {
-          "start": 107.5,
-          "end": 110.3,
-          "hy": "你们看，这是爸爸、妈妈和我。",
-          "publisherPinyin": "Nǐmen kàn, zhè shì bàba, māma hé wǒ.",
-          "en": "Look, everyone! This is Dad, Mom and me.",
+          "start": 114.5,
+          "end": 117.5,
+          "hy": "图图，图图，去看看谁来了。",
+          "publisherPinyin": "Tútu, Tútu, qù kànkan shéi lái le.",
+          "en": "Tutu, Tutu! Go see who’s here.",
           "words": [
             {
-              "surface": "你们",
-              "lemma": "你们",
-              "pinyin": "nǐmen",
-              "meaning": "you (plural)"
+              "surface": "图图",
+              "lemma": "图图",
+              "pinyin": "Tútu",
+              "meaning": "Tutu"
             },
+            {
+              "surface": "图图",
+              "lemma": "图图",
+              "pinyin": "Tútu",
+              "meaning": "Tutu"
+            },
+            {
+              "surface": "去",
+              "lemma": "去",
+              "pinyin": "qù",
+              "meaning": "go"
+            },
+            {
+              "surface": "看看",
+              "lemma": "看看",
+              "pinyin": "kànkan",
+              "meaning": "take a look"
+            },
+            {
+              "surface": "谁",
+              "lemma": "谁",
+              "pinyin": "shéi",
+              "meaning": "who"
+            },
+            {
+              "surface": "来",
+              "lemma": "来",
+              "pinyin": "lái",
+              "meaning": "come"
+            },
+            {
+              "surface": "了",
+              "lemma": "了",
+              "pinyin": "le",
+              "meaning": "marks a new situation"
+            }
+          ]
+        },
+        {
+          "start": 117.5,
+          "end": 120.1,
+          "hy": "是小美，小美！",
+          "publisherPinyin": "Shì Xiǎoměi, Xiǎoměi!",
+          "en": "It’s Xiaomei! Xiaomei!",
+          "words": [
+            {
+              "surface": "是",
+              "lemma": "是",
+              "pinyin": "shì",
+              "meaning": "is"
+            },
+            {
+              "surface": "小美",
+              "lemma": "小美",
+              "pinyin": "Xiǎoměi",
+              "meaning": "Xiaomei, a name"
+            },
+            {
+              "surface": "小美",
+              "lemma": "小美",
+              "pinyin": "Xiǎoměi",
+              "meaning": "Xiaomei, a name"
+            }
+          ]
+        },
+        {
+          "start": 120.1,
+          "end": 122.1,
+          "hy": "图图，你又忘了。",
+          "publisherPinyin": "Tútu, nǐ yòu wàng le.",
+          "en": "Tutu, you forgot again.",
+          "words": [
+            {
+              "surface": "图图",
+              "lemma": "图图",
+              "pinyin": "Tútu",
+              "meaning": "Tutu"
+            },
+            {
+              "surface": "你",
+              "lemma": "你",
+              "pinyin": "nǐ",
+              "meaning": "you"
+            },
+            {
+              "surface": "又",
+              "lemma": "又",
+              "pinyin": "yòu",
+              "meaning": "again"
+            },
+            {
+              "surface": "忘",
+              "lemma": "忘",
+              "pinyin": "wàng",
+              "meaning": "forget"
+            },
+            {
+              "surface": "了",
+              "lemma": "了",
+              "pinyin": "le",
+              "meaning": "marks what has happened"
+            }
+          ]
+        },
+        {
+          "start": 122.1,
+          "end": 124.7,
+          "hy": "看清楚是谁再开门。",
+          "publisherPinyin": "Kàn qīngchu shì shéi zài kāi mén.",
+          "en": "Check who it is before opening the door.",
+          "words": [
             {
               "surface": "看",
               "lemma": "看",
@@ -34,10 +145,10 @@
               "meaning": "look"
             },
             {
-              "surface": "这",
-              "lemma": "这",
-              "pinyin": "zhè",
-              "meaning": "this"
+              "surface": "清楚",
+              "lemma": "清楚",
+              "pinyin": "qīngchu",
+              "meaning": "clearly"
             },
             {
               "surface": "是",
@@ -46,77 +157,38 @@
               "meaning": "is"
             },
             {
-              "surface": "爸爸",
-              "lemma": "爸爸",
-              "pinyin": "bàba",
-              "meaning": "dad"
+              "surface": "谁",
+              "lemma": "谁",
+              "pinyin": "shéi",
+              "meaning": "who"
             },
             {
-              "surface": "妈妈",
-              "lemma": "妈妈",
-              "pinyin": "māma",
-              "meaning": "mom"
+              "surface": "再",
+              "lemma": "再",
+              "pinyin": "zài",
+              "meaning": "then or only after that"
             },
             {
-              "surface": "和",
-              "lemma": "和",
-              "pinyin": "hé",
-              "meaning": "and"
+              "surface": "开",
+              "lemma": "开",
+              "pinyin": "kāi",
+              "meaning": "open"
             },
             {
-              "surface": "我",
-              "lemma": "我",
-              "pinyin": "wǒ",
-              "meaning": "I or me"
+              "surface": "门",
+              "lemma": "门",
+              "pinyin": "mén",
+              "meaning": "door"
             }
           ]
         },
         {
-          "start": 110.3,
-          "end": 111.1,
-          "hy": "我看看。",
-          "publisherPinyin": "Wǒ kànkan.",
-          "en": "Let me have a look.",
+          "start": 129.7,
+          "end": 130.7,
+          "hy": "是小美吗？",
+          "publisherPinyin": "Shì Xiǎoměi ma?",
+          "en": "Is it Xiaomei?",
           "words": [
-            {
-              "surface": "我",
-              "lemma": "我",
-              "pinyin": "wǒ",
-              "meaning": "I"
-            },
-            {
-              "surface": "看看",
-              "lemma": "看看",
-              "pinyin": "kànkan",
-              "meaning": "have a quick look"
-            }
-          ]
-        },
-        {
-          "start": 113.9,
-          "end": 115.3,
-          "hy": "壮壮哥哥，这是什么呀？",
-          "publisherPinyin": "Zhuàngzhuang gēge, zhè shì shénme ya?",
-          "en": "Zhuangzhuang, what’s this?",
-          "words": [
-            {
-              "surface": "壮壮",
-              "lemma": "壮壮",
-              "pinyin": "Zhuàngzhuang",
-              "meaning": "a boy’s name"
-            },
-            {
-              "surface": "哥哥",
-              "lemma": "哥哥",
-              "pinyin": "gēge",
-              "meaning": "older brother or older boy"
-            },
-            {
-              "surface": "这",
-              "lemma": "这",
-              "pinyin": "zhè",
-              "meaning": "this"
-            },
             {
               "surface": "是",
               "lemma": "是",
@@ -124,85 +196,55 @@
               "meaning": "is"
             },
             {
-              "surface": "什么",
-              "lemma": "什么",
-              "pinyin": "shénme",
-              "meaning": "what"
+              "surface": "小美",
+              "lemma": "小美",
+              "pinyin": "Xiǎoměi",
+              "meaning": "Xiaomei, a name"
             },
             {
-              "surface": "呀",
-              "lemma": "呀",
-              "pinyin": "ya",
-              "meaning": "friendly question particle"
+              "surface": "吗",
+              "lemma": "吗",
+              "pinyin": "ma",
+              "meaning": "yes-or-no question particle"
             }
           ]
         },
         {
-          "start": 115.3,
-          "end": 117.7,
-          "hy": "这叫肌肉。",
-          "publisherPinyin": "Zhè jiào jīròu.",
-          "en": "That’s called muscle.",
+          "start": 130.7,
+          "end": 132.5,
+          "hy": "图图，你又在搞什么鬼？",
+          "publisherPinyin": "Tútu, nǐ yòu zài gǎo shénme guǐ?",
+          "en": "Tutu, what are you up to this time?",
           "words": [
             {
-              "surface": "这",
-              "lemma": "这",
-              "pinyin": "zhè",
-              "meaning": "this"
+              "surface": "图图",
+              "lemma": "图图",
+              "pinyin": "Tútu",
+              "meaning": "Tutu"
             },
             {
-              "surface": "叫",
-              "lemma": "叫",
-              "pinyin": "jiào",
-              "meaning": "is called"
+              "surface": "你",
+              "lemma": "你",
+              "pinyin": "nǐ",
+              "meaning": "you"
             },
             {
-              "surface": "肌肉",
-              "lemma": "肌肉",
-              "pinyin": "jīròu",
-              "meaning": "muscle"
-            }
-          ]
-        },
-        {
-          "start": 118.9,
-          "end": 120.3,
-          "hy": "鸡肉？",
-          "publisherPinyin": "Jīròu?",
-          "en": "Chicken?",
-          "words": [
-            {
-              "surface": "鸡肉",
-              "lemma": "鸡肉",
-              "pinyin": "jīròu",
-              "meaning": "chicken meat"
-            }
-          ]
-        },
-        {
-          "start": 123.1,
-          "end": 124.9,
-          "hy": "不是，是肌肉。",
-          "publisherPinyin": "Bú shì, shì jīròu.",
-          "en": "No, it’s muscle.",
-          "words": [
-            {
-              "surface": "不是",
-              "lemma": "不是",
-              "pinyin": "bú shì",
-              "meaning": "no or is not"
+              "surface": "又",
+              "lemma": "又",
+              "pinyin": "yòu",
+              "meaning": "again"
             },
             {
-              "surface": "是",
-              "lemma": "是",
-              "pinyin": "shì",
-              "meaning": "is"
+              "surface": "在",
+              "lemma": "在",
+              "pinyin": "zài",
+              "meaning": "in the middle of"
             },
             {
-              "surface": "肌肉",
-              "lemma": "肌肉",
-              "pinyin": "jīròu",
-              "meaning": "muscle"
+              "surface": "搞什么鬼",
+              "lemma": "搞什么鬼",
+              "pinyin": "gǎo shénme guǐ",
+              "meaning": "what are you up to"
             }
           ]
         }
@@ -210,166 +252,166 @@
       "answers": {},
       "workbook": {
         "level": "A1",
-        "summary": "A family drawing leads to a misunderstanding. In Mandarin, chicken meat and muscle sound exactly alike. Watch what Tutu imagines.",
-        "prediction": "Cover the English. How many people can you identify in the first sentence? Listen again for the word that joins the last two.",
-        "culture": "Children may call an older boy 哥哥 (gēge) even outside the family. Here the name comes first. Listen for the softer second syllable in 爸爸, 妈妈 and 哥哥.",
+        "summary": "Tutu guesses who is visiting. His mother reminds him to check, so he tries asking a question instead.",
+        "prediction": "Listen for the name 小美. Which tiny word turns the second mention of the name into a question?",
+        "culture": "In casual speech, a reply can start directly with 是 when the subject is obvious. The final expression 搞什么鬼 is a familiar, slightly annoyed way to ask what someone is doing. Save it for people you know well.",
         "words": [
           {
-            "hy": "你们",
-            "en": "nǐmen · you (plural)",
-            "example": "你们好！ Nǐmen hǎo! · Hello, everyone!",
-            "cueIndex": 0
-          },
-          {
-            "hy": "爸爸",
-            "en": "bàba · dad",
-            "example": "爸爸在家。 Bàba zài jiā. · Dad is at home.",
-            "cueIndex": 0
-          },
-          {
-            "hy": "妈妈",
-            "en": "māma · mom",
-            "example": "妈妈来了。 Māma lái le. · Mom is here.",
-            "cueIndex": 0
-          },
-          {
-            "hy": "和",
-            "en": "hé · and",
-            "example": "我和你。 Wǒ hé nǐ. · You and me.",
+            "hy": "去",
+            "en": "qù · go",
+            "example": "我去看看。 Wǒ qù kànkan. · I’ll go and see.",
             "cueIndex": 0
           },
           {
             "hy": "看看",
-            "en": "kànkan · have a quick look",
-            "example": "我想看看。 Wǒ xiǎng kànkan. · I’d like a look.",
+            "en": "kànkan · take a look",
+            "example": "你看看这个。 Nǐ kànkan zhège. · Take a look at this.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "谁",
+            "en": "shéi · who",
+            "example": "谁在家？ Shéi zài jiā? · Who’s home?",
+            "cueIndex": 0
+          },
+          {
+            "hy": "来",
+            "en": "lái · come",
+            "example": "你来吗？ Nǐ lái ma? · Are you coming?",
+            "cueIndex": 0
+          },
+          {
+            "hy": "是",
+            "en": "shì · is",
+            "example": "是我！ Shì wǒ! · It’s me!",
             "cueIndex": 1
           },
           {
-            "hy": "什么",
-            "en": "shénme · what",
-            "example": "你吃什么？ Nǐ chī shénme? · What are you eating?",
+            "hy": "又",
+            "en": "yòu · again",
+            "example": "又下雨了。 Yòu xià yǔ le. · It’s raining again.",
             "cueIndex": 2
           },
           {
-            "hy": "叫",
-            "en": "jiào · is called",
-            "example": "我叫小林。 Wǒ jiào Xiǎolín. · My name is Xiaolin.",
+            "hy": "忘",
+            "en": "wàng · forget",
+            "example": "我忘了。 Wǒ wàng le. · I forgot.",
+            "cueIndex": 2
+          },
+          {
+            "hy": "再",
+            "en": "zài · then or only after that",
+            "example": "先吃饭，再走。 Xiān chīfàn, zài zǒu. · Eat first, then leave.",
             "cueIndex": 3
           },
           {
-            "hy": "肌肉",
-            "en": "jīròu · muscle",
-            "example": "他有肌肉。 Tā yǒu jīròu. · He has muscles.",
+            "hy": "门",
+            "en": "mén · door",
+            "example": "请开门。 Qǐng kāi mén. · Please open the door.",
             "cueIndex": 3
           },
           {
-            "hy": "鸡肉",
-            "en": "jīròu · chicken meat",
-            "example": "我爱吃鸡肉。 Wǒ ài chī jīròu. · I love eating chicken.",
+            "hy": "吗",
+            "en": "ma · yes-or-no question particle",
+            "example": "是你吗？ Shì nǐ ma? · Is that you?",
             "cueIndex": 4
-          },
-          {
-            "hy": "不是",
-            "en": "bú shì · no or is not",
-            "example": "这不是我的。 Zhè bú shì wǒ de. · This isn’t mine.",
-            "cueIndex": 5
           }
         ],
         "details": [
           {
-            "prompt": "Who is in the drawing?",
-            "answer": "The speaker and both parents.",
+            "prompt": "Whose name is called twice at the beginning?",
+            "answer": "Tutu. Listen for the two calls before 去.",
             "evidence": [
               0
             ]
           },
           {
-            "prompt": "Which word invites several people to look?",
-            "answer": "你们 addresses more than one listener.",
+            "prompt": "Who does he expect to see?",
+            "answer": "Xiaomei.",
             "evidence": [
-              0
+              1
             ]
           },
           {
-            "prompt": "Who gets asked about the picture?",
-            "answer": "Zhuangzhuang. Listen for 哥哥 after the name.",
+            "prompt": "What should happen before the door is opened?",
+            "answer": "He should make sure who is there.",
             "evidence": [
-              2
+              3
             ]
           },
           {
-            "prompt": "What does the final speaker mean by jīròu?",
-            "answer": "肌肉, muscle.",
+            "prompt": "What does he ask after the pause?",
+            "answer": "He asks whether it is Xiaomei.",
             "evidence": [
-              5
+              4
             ]
           }
         ],
         "inference": [
           {
-            "prompt": "Why could a listener think of food?",
-            "answer": "鸡肉 and 肌肉 both sound like jīròu, with identical tones.",
+            "prompt": "How does the guess sound different the second time?",
+            "answer": "The first answer sounds confident. The later 吗 asks for confirmation.",
             "evidence": [
-              3,
+              1,
               4
             ]
           },
           {
-            "prompt": "How does the picture help you choose the correct characters?",
-            "answer": "The question concerns a feature of a person in a drawing. A muscle fits the context.",
-            "evidence": [
-              2,
-              3
-            ]
-          },
-          {
-            "prompt": "Does 哥哥 prove they are siblings?",
-            "answer": "No. A child can use it as a friendly term for an older boy.",
-            "evidence": [
-              2
-            ]
-          }
-        ],
-        "grammar": [
-          {
-            "prompt": "How does 看 change in 看看?",
-            "answer": "Repeating the verb makes it a short, casual action. The second syllable is light.",
-            "evidence": [
-              0,
-              1
-            ]
-          },
-          {
-            "prompt": "Replace 什么 with 妈妈 and drop 呀. What do you get?",
-            "answer": "这是妈妈。 Zhè shì māma. This is Mom. The answer occupies the question word’s position.",
+            "prompt": "What suggests that Tutu has forgotten this before?",
+            "answer": "又 means again. It points to a repeated mistake.",
             "evidence": [
               2
             ]
           },
           {
-            "prompt": "Why is 不 pronounced bú here?",
-            "answer": "Before fourth-tone shì, 不 takes a rising tone in ordinary speech.",
+            "prompt": "Does the last reply explicitly confirm a name?",
+            "answer": "No. The speaker addresses Tutu and asks what he is doing.",
             "evidence": [
               5
             ]
           }
         ],
+        "grammar": [
+          {
+            "prompt": "How can you turn 是小美 into a yes-or-no question?",
+            "answer": "Add 吗 at the end. Keep the rest of the sentence in the same order.",
+            "evidence": [
+              1,
+              4
+            ]
+          },
+          {
+            "prompt": "How does 看 change in 看看?",
+            "answer": "The verb repeats to suggest a quick, casual look. Say the second syllable lightly.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "prompt": "Why use 又 in one line and 再 in the next?",
+            "answer": "又 marks something that has happened again. 再 introduces the next action after checking.",
+            "evidence": [
+              2,
+              3
+            ]
+          }
+        ],
         "sequence": [
           {
-            "event": "Someone introduces three people.",
+            "event": "Someone asks Tutu to check.",
             "cueIndex": 0
           },
           {
-            "event": "A child asks about a detail.",
-            "cueIndex": 2
+            "event": "Tutu guesses a name.",
+            "cueIndex": 1
           },
           {
-            "event": "A food word causes confusion.",
+            "event": "He hears a reminder about the door.",
+            "cueIndex": 3
+          },
+          {
+            "event": "He asks for confirmation.",
             "cueIndex": 4
-          },
-          {
-            "event": "The intended meaning is confirmed.",
-            "cueIndex": 5
           }
         ],
         "dictation": [
@@ -381,16 +423,16 @@
           5
         ],
         "shadow": [
+          0,
           1,
-          2,
-          5
+          4
         ],
-        "rewrite": "Show a photo or sketch. Introduce two people with 这是 and 和. Have a friend guess who one person is, then correct the guess using 不是 and 是.",
-        "sourceNote": "Big Ear Tutu · Season 1, episode 20. Short dialogue selection timed from the official channel’s on-screen captions. Pinyin, English and exercises prepared for Video Studio."
+        "rewrite": "Write a doorstep dialogue with a friend’s name. Ask who is there, make a guess with 吗 and answer with 是我. Record both roles, leaving a short pause for the reply.",
+        "sourceNote": "Big Ear Tutu · Season 1, episode 24. Short dialogue selection timed from the official channel’s on-screen captions. Pinyin, English and exercises prepared for Video Studio."
       },
-      "workbookFingerprint": "21c0d3733e738b5f1ba8f1f0a0ed7a1b04727b665e4d3af65c031fd5c582103e",
+      "workbookFingerprint": "b8543a30fd5fcbc1b6c12015a336f288881ce2e837792ac6fed1b67313a942bf",
       "workbookRevision": "tutu-01-v1",
-      "captionSource": "Selected dialogue · Episode 20 · Simplified Chinese, pinyin and English",
+      "captionSource": "Selected dialogue · Episode 24 · Simplified Chinese, pinyin and English",
       "preparationState": "ready",
       "status": "Ready to practise · Play the scene or replay a line."
     },

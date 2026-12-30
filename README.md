@@ -4,7 +4,7 @@
 
 Click the logo to switch to Chinese. Pick a scene, then choose **Play scene**. The app pauses after the selected dialogue. Press Play again to keep watching the full episode on YouTube. Study captions cover the selected scenes only.
 
-1. [Who’s in the picture?](https://www.youtube.com/watch?v=JslvsIDoBpc&t=107s) introduces family and a homophone joke.
+1. [Who’s at the door?](https://www.youtube.com/watch?v=duhN1z0StM4&t=114s) introduces names, questions and answers.
 2. [Welcome in](https://www.youtube.com/watch?v=Evy5Br2pzBI&t=111s) practises introductions and polite greetings.
 3. [I want that toy!](https://www.youtube.com/watch?v=SXmrYX1fk0k&t=137s) explores requests, refusals and consequences.
 
