@@ -504,7 +504,7 @@ def main():
     window.chatgpt=ChatGPTConnection(window,diagnostic=diagnostic)
     bridge=Bridge(window,read_only=diagnostic);channel=QWebChannel();channel.registerObject('studio',bridge);view.page().setWebChannel(channel)
     if '--chinese' in sys.argv:
-        bridge.data['learningView']={'language':'zh','episodes':{'zh':'mandarin-intro'}}
+        bridge.data['learningView']={'language':'zh','episodes':{'zh':'tutu-01'}}
     elif '--english' in sys.argv or (diagnostic and '--verify-english' in sys.argv):
         bridge.data['learningView']={'language':'en','episodes':{'en':'english-friends-unit-4'}}
     window.youtube_session.primaryReturned.connect(bridge.resumeYouTubePreparation)

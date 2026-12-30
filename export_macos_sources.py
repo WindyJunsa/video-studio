@@ -7,7 +7,7 @@ def main():
     names=['app.py','core.py','pipeline.py','providers.py','preparation_progress.py','english.py','library_updates.py',
         'studio_paths.py','chatgpt_rpc.py','chatgpt_connection.py','desktop_check.py','session.py',
         'auto_subtitles.py','downloader.py','youtube_source.py','subtitle_sources.py',
-        'seed.json','starter-lessons.json','starter_content.py','english-unit.json','google-domains.json','auto_download.js',
+        'seed.json','starter-lessons.json','tutu-lessons.json','starter_content.py','english-unit.json','google-domains.json','auto_download.js',
         'bundle_macos.py','build_macos.py','VideoStudio-macOS.spec','requirements-macos.txt',
         'macos-entitlements.plist','MACOS-BUILD.md','.github/workflows/build-macos.yml',
         'check_macos_ui.py','.github/workflows/check-macos-ui.yml',

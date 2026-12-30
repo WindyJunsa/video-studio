@@ -16,8 +16,17 @@ def install_starters(data):
             'learningNote':'Listen for names, languages and likes. Prepare the video or add your own Mandarin video.',
             'cues':[],'answers':{},'preparationState':'idle','status':'Ready to prepare Chinese subtitles.'})
 
+    installed=False
+    cartoon_revision='tutu-scenes-v1'
+    if cartoon_revision not in data.get('appliedUpdates',[]):
+        lessons=json.loads((ROOT/'tutu-lessons.json').read_text(encoding='utf-8'))['episodes']
+        existing_ids={ep['id'] for ep in data['episodes']}
+        first_zh=next(i for i,ep in enumerate(data['episodes']) if ep.get('language')=='zh')
+        data['episodes'][first_zh:first_zh]=[ep for ep in lessons if ep['id'] not in existing_ids]
+        data.setdefault('appliedUpdates',[]).append(cartoon_revision)
+        installed=True
     if REVISION in data.get('appliedUpdates', []):
-        return False
+        return installed
     starters = json.loads((ROOT / 'starter-lessons.json').read_text(encoding='utf-8'))
     for starter in starters['episodes']:
         existing = next((ep for ep in data['episodes'] if ep['id'] == starter['id']), None)

@@ -1,5 +1,15 @@
 # Video Studio
 
+## Big Ear Tutu · Mandarin starter scenes
+
+Click the logo to switch to Chinese. Pick a scene, then choose **Play scene**. The app pauses after the selected dialogue. Press Play again to keep watching the full episode on YouTube. Study captions cover the selected scenes only.
+
+1. [Who’s in the picture?](https://www.youtube.com/watch?v=JslvsIDoBpc&t=107s) introduces family and a homophone joke.
+2. [Welcome in](https://www.youtube.com/watch?v=Evy5Br2pzBI&t=111s) practises introductions and polite greetings.
+3. [I want that toy!](https://www.youtube.com/watch?v=SXmrYX1fk0k&t=137s) explores requests, refusals and consequences.
+
+The scenes come from the official 大耳朵图图 channel. Each includes six timed captions, tone-marked pinyin, English translations, word meanings and nine activities. All study materials are ready without an AI account. YouTube playback needs a network connection. Existing watchlists and answers are preserved.
+
 Learn Armenian, English and Mandarin Chinese through video, synchronized subtitles, and practice. Click the logo to switch languages. Settings are at the bottom left; click outside Settings to close it. The preparation guide can be hidden.
 
 ## Download

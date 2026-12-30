@@ -5,7 +5,7 @@ if sys.platform!='darwin':raise SystemExit('The native Mac app must be packaged 
 root=Path(SPECPATH);arch=platform.machine();runtime=root/'runtime-macos'/arch
 if arch not in ('arm64','x86_64'):raise SystemExit('Unsupported Mac architecture: '+arch)
 datas=[(str(root/'ui'),'ui')];binaries=[];hiddenimports=[]
-for name in ('seed.json','starter-lessons.json','english-unit.json','google-domains.json','auto_download.js'):
+for name in ('seed.json','starter-lessons.json','tutu-lessons.json','english-unit.json','google-domains.json','auto_download.js'):
     datas.append((str(root/name),'.'))
 for name in ('codex','node'):
     binaries.append((str(runtime/name/name),'runtime/'+name))

@@ -3,7 +3,7 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_all,copy_metadata
 root=Path(SPECPATH)
 datas=[(str(root/'ui'),'ui'),(str(root/'runtime'),'runtime')]
-for name in ('seed.json','starter-lessons.json','english-unit.json','google-domains.json','auto_download.js'):
+for name in ('seed.json','starter-lessons.json','tutu-lessons.json','english-unit.json','google-domains.json','auto_download.js'):
     if (root/name).exists():datas.append((str(root/name),'.'))
 binaries=[];hiddenimports=[]
 for package in ('faster_whisper','ctranslate2','av','tokenizers','yt_dlp_ejs','opencc'):

@@ -23,7 +23,7 @@ def main():
         executable = app / 'Contents/MacOS/VideoStudio'
         reports = []
         env = os.environ.copy(); env['VIDEO_STUDIO_DATA_DIR'] = str(root/'learner-data')
-        for language, expected in [('hy', 'Banakum'), ('en', 'The One Where No One'), ('zh', 'Introducing yourself')]:
+        for language, expected in [('hy', 'Banakum'), ('en', 'The One Where No One'), ('zh', 'Who’s in the picture?')]:
             command = [str(executable), '--screenshot','--quick-check']
             if language == 'en':
                 command.append('--english')
@@ -40,12 +40,12 @@ def main():
             shutil.copy2(image, output / f'{language}-window.png')
             shutil.copy2(diagnostic, output / f'{language}-interface.json')
             assert report.get('ready') == 'complete', report
-            assert report.get('cueCount') == {'hy':666,'en':359,'zh':0}[language], report
-            assert report.get('starterCounts') == {'banakum-s1e1':666,'banakum-s1e2':0,'banakum-s1e3':0,'banakum-s1e4':0,'english-friends-unit-4':359,'mandarin-intro':0}, report
+            assert report.get('cueCount') == {'hy':666,'en':359,'zh':6}[language], report
+            assert report.get('starterCounts') == {'banakum-s1e1':666,'banakum-s1e2':0,'banakum-s1e3':0,'banakum-s1e4':0,'english-friends-unit-4':359,'mandarin-intro':0,'tutu-01':6,'tutu-02':6,'tutu-03':6}, report
             expected_title = 'Video Studio · ' + {'hy':'Armenian','en':'English','zh':'Chinese'}[language]
             assert report.get('title') == expected_title, report
             assert expected in report.get('text', ''), f'{language}: starter lesson did not render'
-            assert 'Next step' in report.get('text', ''), f'{language}: preparation guide did not render'
+            assert ('Play scene' if language=='zh' else 'Next step') in report.get('text', ''), f'{language}: preparation guide did not render'
             # The next launch must create a fresh report, never reuse the prior language's result.
             diagnostic.unlink()
             image.unlink()

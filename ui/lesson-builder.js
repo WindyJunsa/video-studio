@@ -76,6 +76,8 @@ const LessonBuilder=(()=>{
   if(typeof current==='undefined'||!current||!q('#lesson-builder'))return;
   const ep=current,s=state(ep),english=ep.language==='en';
   const running=busy(ep),done=complete(ep),stage=ep.preparationProgress?.stage;
+  const guide=q('#lesson-builder');
+  guide.hidden=!!ep.scene&&done&&!running;
   if(running){s.step=3;s.waiting=false;}
   else if(done&&s.step===3){s.step=4;s.waiting=false;}
   else if(s.step===3&&!s.waiting&&['failed','cancelled','interrupted','needs-action','stale'].includes(ep.preparationState))s.step=2;
@@ -109,7 +111,10 @@ const LessonBuilder=(()=>{
    hint=s.waiting?'Finish sign-in on the official OpenAI page. You can also manage sign-in in Settings.':!english&&manual()?'Follow the prompt and reply window for each batch.':'No extra clicks are needed. The active branch and progress update automatically.';
   }else{
    html='<h3>Your '+(english&&ep.textbookUnit?'textbook unit':'lesson')+' is ready</h3><p>'+ep.cues.length+' timed subtitle lines'+(english?(ep.textbookUnit?' with the textbook activities.':' with transcript-based practice.'): zh?' with pinyin, English and nine practice activities.':', English meanings and episode activities.')+'</p><p class="muted">Check automatically generated wording against the video as you learn.</p><label>What comes next?<select id="builder-ready-action"><option value="continue">Start learning</option><option value="again">Prepare this lesson again</option></select></label>';
-   hint=s.choice==='again'?'Review your settings before preparing again.':'Open the first activity below the player.';
+   if(ep.scene&&s.choice!=='again'){
+    html='<p>All nine activities are ready. Play the scene below, then practise one line at a time.</p>';
+    hint='Open the first activity below the player.';
+   }else hint=s.choice==='again'?'Review your settings before preparing again.':'Open the first activity below the player.';
   }
   if(s.error)html+='<p class="builder-error" role="alert">'+esc(s.error)+'</p>';
   // Keep input focus and selections stable during background progress updates.

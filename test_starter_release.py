@@ -43,6 +43,30 @@ class StarterReleaseTests(unittest.TestCase):
         self.assertFalse(install_starters(data))
         self.assertEqual(blank['cues'], [])
 
+    def test_tutu_scenes_on_upgrade(self):
+        import pipeline
+        import starter_content
+        data={'episodes':[{'id':'mine','language':'zh','answers':{'note':'keep'}}],
+              'appliedUpdates':[starter_content.REVISION],
+              'learningView':{'language':'zh','episodes':{'zh':'mine'}}}
+        self.assertTrue(install_starters(data))
+        self.assertEqual(data['learningView']['episodes']['zh'],'mine')
+        self.assertEqual(data['episodes'][-1]['answers']['note'],'keep')
+        self.assertEqual([e['id'] for e in data['episodes'][:3]],['tutu-01','tutu-02','tutu-03'])
+        for ep in data['episodes'][:3]:
+            cues=ep['cues']
+            self.assertEqual(ep['workbookFingerprint'],pipeline.fingerprint(cues))
+            self.assertEqual(ep['scene'],dict(start=cues[0]['start'],end=cues[-1]['end']))
+            self.assertTrue(all(c['start']<c['end'] for c in cues))
+            self.assertTrue(all(a['end']<=b['start'] for a,b in zip(cues,cues[1:])))
+            pipeline.validate_unit(ep['workbook'],len(cues),minimum_words=10)
+            pipeline.validate_chinese({'rows':[dict(c,index=i) for i,c in enumerate(cues)]},cues,list(range(len(cues))))
+            self.assertTrue(all(c['publisherPinyin'] and c['hy']==pipeline.simplified(c['hy']) for c in cues))
+        data['episodes'][0]['answers']['note']='kept'
+        self.assertFalse(install_starters(data))
+        self.assertEqual(len(data['episodes']),4)
+        self.assertEqual(data['episodes'][0]['answers']['note'],'kept')
+
     def test_new_english_video_keeps_the_textbook_separate(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(studio, 'STATE', Path(directory)/'library.json'):
             bridge = studio.Bridge(None)

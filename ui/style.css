@@ -111,3 +111,9 @@ body[data-learning-language="zh"] .lyric.current {background:#293e52;border-colo
 #builder-body h3 {overflow-wrap:anywhere}
 #builder-hint {font-size:13px;line-height:1.5}
 @media(max-width:850px){.builder-intro{display:grid;gap:12px}.builder-example{width:100%}#builder-body .branch-fork{grid-template-columns:1fr}}
+
+#scene-guide:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:18px;background:#29364b;color:#fff;border-radius:13px;padding:14px 20px;margin:14px 0}
+#scene-guide strong{font-size:15px}
+#scene-guide small{display:block;font-size:13px;line-height:1.4;margin-top:5px;color:#dbe6ef}
+#scene-guide button{flex:none;background:#f7ddbd;color:#29364b;border:0;font-weight:600}
+#scene-guide button:hover{background:#ffecd5}

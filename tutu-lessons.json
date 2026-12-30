@@ -1,0 +1,1353 @@
+{
+  "episodes": [
+    {
+      "id": "tutu-01",
+      "language": "zh",
+      "videoId": "JslvsIDoBpc",
+      "title": "图图 01 · Who’s in the picture?",
+      "series": "大耳朵图图 · Big Ear Tutu",
+      "channel": "大耳朵图图官方频道",
+      "genre": "Season 1 · Ep. 20 · A1",
+      "sourceUrl": "https://www.youtube.com/watch?v=JslvsIDoBpc",
+      "scene": {
+        "start": 107.5,
+        "end": 124.9
+      },
+      "cues": [
+        {
+          "start": 107.5,
+          "end": 110.3,
+          "hy": "你们看，这是爸爸、妈妈和我。",
+          "publisherPinyin": "Nǐmen kàn, zhè shì bàba, māma hé wǒ.",
+          "en": "Look, everyone! This is Dad, Mom and me.",
+          "words": [
+            {
+              "surface": "你们",
+              "lemma": "你们",
+              "pinyin": "nǐmen",
+              "meaning": "you (plural)"
+            },
+            {
+              "surface": "看",
+              "lemma": "看",
+              "pinyin": "kàn",
+              "meaning": "look"
+            },
+            {
+              "surface": "这",
+              "lemma": "这",
+              "pinyin": "zhè",
+              "meaning": "this"
+            },
+            {
+              "surface": "是",
+              "lemma": "是",
+              "pinyin": "shì",
+              "meaning": "is"
+            },
+            {
+              "surface": "爸爸",
+              "lemma": "爸爸",
+              "pinyin": "bàba",
+              "meaning": "dad"
+            },
+            {
+              "surface": "妈妈",
+              "lemma": "妈妈",
+              "pinyin": "māma",
+              "meaning": "mom"
+            },
+            {
+              "surface": "和",
+              "lemma": "和",
+              "pinyin": "hé",
+              "meaning": "and"
+            },
+            {
+              "surface": "我",
+              "lemma": "我",
+              "pinyin": "wǒ",
+              "meaning": "I or me"
+            }
+          ]
+        },
+        {
+          "start": 110.3,
+          "end": 111.1,
+          "hy": "我看看。",
+          "publisherPinyin": "Wǒ kànkan.",
+          "en": "Let me have a look.",
+          "words": [
+            {
+              "surface": "我",
+              "lemma": "我",
+              "pinyin": "wǒ",
+              "meaning": "I"
+            },
+            {
+              "surface": "看看",
+              "lemma": "看看",
+              "pinyin": "kànkan",
+              "meaning": "have a quick look"
+            }
+          ]
+        },
+        {
+          "start": 113.9,
+          "end": 115.3,
+          "hy": "壮壮哥哥，这是什么呀？",
+          "publisherPinyin": "Zhuàngzhuang gēge, zhè shì shénme ya?",
+          "en": "Zhuangzhuang, what’s this?",
+          "words": [
+            {
+              "surface": "壮壮",
+              "lemma": "壮壮",
+              "pinyin": "Zhuàngzhuang",
+              "meaning": "a boy’s name"
+            },
+            {
+              "surface": "哥哥",
+              "lemma": "哥哥",
+              "pinyin": "gēge",
+              "meaning": "older brother or older boy"
+            },
+            {
+              "surface": "这",
+              "lemma": "这",
+              "pinyin": "zhè",
+              "meaning": "this"
+            },
+            {
+              "surface": "是",
+              "lemma": "是",
+              "pinyin": "shì",
+              "meaning": "is"
+            },
+            {
+              "surface": "什么",
+              "lemma": "什么",
+              "pinyin": "shénme",
+              "meaning": "what"
+            },
+            {
+              "surface": "呀",
+              "lemma": "呀",
+              "pinyin": "ya",
+              "meaning": "friendly question particle"
+            }
+          ]
+        },
+        {
+          "start": 115.3,
+          "end": 117.7,
+          "hy": "这叫肌肉。",
+          "publisherPinyin": "Zhè jiào jīròu.",
+          "en": "That’s called muscle.",
+          "words": [
+            {
+              "surface": "这",
+              "lemma": "这",
+              "pinyin": "zhè",
+              "meaning": "this"
+            },
+            {
+              "surface": "叫",
+              "lemma": "叫",
+              "pinyin": "jiào",
+              "meaning": "is called"
+            },
+            {
+              "surface": "肌肉",
+              "lemma": "肌肉",
+              "pinyin": "jīròu",
+              "meaning": "muscle"
+            }
+          ]
+        },
+        {
+          "start": 118.9,
+          "end": 120.3,
+          "hy": "鸡肉？",
+          "publisherPinyin": "Jīròu?",
+          "en": "Chicken?",
+          "words": [
+            {
+              "surface": "鸡肉",
+              "lemma": "鸡肉",
+              "pinyin": "jīròu",
+              "meaning": "chicken meat"
+            }
+          ]
+        },
+        {
+          "start": 123.1,
+          "end": 124.9,
+          "hy": "不是，是肌肉。",
+          "publisherPinyin": "Bú shì, shì jīròu.",
+          "en": "No, it’s muscle.",
+          "words": [
+            {
+              "surface": "不是",
+              "lemma": "不是",
+              "pinyin": "bú shì",
+              "meaning": "no or is not"
+            },
+            {
+              "surface": "是",
+              "lemma": "是",
+              "pinyin": "shì",
+              "meaning": "is"
+            },
+            {
+              "surface": "肌肉",
+              "lemma": "肌肉",
+              "pinyin": "jīròu",
+              "meaning": "muscle"
+            }
+          ]
+        }
+      ],
+      "answers": {},
+      "workbook": {
+        "level": "A1",
+        "summary": "A family drawing leads to a misunderstanding. In Mandarin, chicken meat and muscle sound exactly alike. Watch what Tutu imagines.",
+        "prediction": "Cover the English. How many people can you identify in the first sentence? Listen again for the word that joins the last two.",
+        "culture": "Children may call an older boy 哥哥 (gēge) even outside the family. Here the name comes first. Listen for the softer second syllable in 爸爸, 妈妈 and 哥哥.",
+        "words": [
+          {
+            "hy": "你们",
+            "en": "nǐmen · you (plural)",
+            "example": "你们好！ Nǐmen hǎo! · Hello, everyone!",
+            "cueIndex": 0
+          },
+          {
+            "hy": "爸爸",
+            "en": "bàba · dad",
+            "example": "爸爸在家。 Bàba zài jiā. · Dad is at home.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "妈妈",
+            "en": "māma · mom",
+            "example": "妈妈来了。 Māma lái le. · Mom is here.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "和",
+            "en": "hé · and",
+            "example": "我和你。 Wǒ hé nǐ. · You and me.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "看看",
+            "en": "kànkan · have a quick look",
+            "example": "我想看看。 Wǒ xiǎng kànkan. · I’d like a look.",
+            "cueIndex": 1
+          },
+          {
+            "hy": "什么",
+            "en": "shénme · what",
+            "example": "你吃什么？ Nǐ chī shénme? · What are you eating?",
+            "cueIndex": 2
+          },
+          {
+            "hy": "叫",
+            "en": "jiào · is called",
+            "example": "我叫小林。 Wǒ jiào Xiǎolín. · My name is Xiaolin.",
+            "cueIndex": 3
+          },
+          {
+            "hy": "肌肉",
+            "en": "jīròu · muscle",
+            "example": "他有肌肉。 Tā yǒu jīròu. · He has muscles.",
+            "cueIndex": 3
+          },
+          {
+            "hy": "鸡肉",
+            "en": "jīròu · chicken meat",
+            "example": "我爱吃鸡肉。 Wǒ ài chī jīròu. · I love eating chicken.",
+            "cueIndex": 4
+          },
+          {
+            "hy": "不是",
+            "en": "bú shì · no or is not",
+            "example": "这不是我的。 Zhè bú shì wǒ de. · This isn’t mine.",
+            "cueIndex": 5
+          }
+        ],
+        "details": [
+          {
+            "prompt": "Who is in the drawing?",
+            "answer": "The speaker and both parents.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "prompt": "Which word invites several people to look?",
+            "answer": "你们 addresses more than one listener.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "prompt": "Who gets asked about the picture?",
+            "answer": "Zhuangzhuang. Listen for 哥哥 after the name.",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "prompt": "What does the final speaker mean by jīròu?",
+            "answer": "肌肉, muscle.",
+            "evidence": [
+              5
+            ]
+          }
+        ],
+        "inference": [
+          {
+            "prompt": "Why could a listener think of food?",
+            "answer": "鸡肉 and 肌肉 both sound like jīròu, with identical tones.",
+            "evidence": [
+              3,
+              4
+            ]
+          },
+          {
+            "prompt": "How does the picture help you choose the correct characters?",
+            "answer": "The question concerns a feature of a person in a drawing. A muscle fits the context.",
+            "evidence": [
+              2,
+              3
+            ]
+          },
+          {
+            "prompt": "Does 哥哥 prove they are siblings?",
+            "answer": "No. A child can use it as a friendly term for an older boy.",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "grammar": [
+          {
+            "prompt": "How does 看 change in 看看?",
+            "answer": "Repeating the verb makes it a short, casual action. The second syllable is light.",
+            "evidence": [
+              0,
+              1
+            ]
+          },
+          {
+            "prompt": "Replace 什么 with 妈妈 and drop 呀. What do you get?",
+            "answer": "这是妈妈。 Zhè shì māma. This is Mom. The answer occupies the question word’s position.",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "prompt": "Why is 不 pronounced bú here?",
+            "answer": "Before fourth-tone shì, 不 takes a rising tone in ordinary speech.",
+            "evidence": [
+              5
+            ]
+          }
+        ],
+        "sequence": [
+          {
+            "event": "Someone introduces three people.",
+            "cueIndex": 0
+          },
+          {
+            "event": "A child asks about a detail.",
+            "cueIndex": 2
+          },
+          {
+            "event": "A food word causes confusion.",
+            "cueIndex": 4
+          },
+          {
+            "event": "The intended meaning is confirmed.",
+            "cueIndex": 5
+          }
+        ],
+        "dictation": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "shadow": [
+          1,
+          2,
+          5
+        ],
+        "rewrite": "Show a photo or sketch. Introduce two people with 这是 and 和. Have a friend guess who one person is, then correct the guess using 不是 and 是.",
+        "sourceNote": "Big Ear Tutu · Season 1, episode 20. Short dialogue selection timed from the official channel’s on-screen captions. Pinyin, English and exercises prepared for Video Studio."
+      },
+      "workbookFingerprint": "21c0d3733e738b5f1ba8f1f0a0ed7a1b04727b665e4d3af65c031fd5c582103e",
+      "workbookRevision": "tutu-01-v1",
+      "captionSource": "Selected dialogue · Episode 20 · Simplified Chinese, pinyin and English",
+      "preparationState": "ready",
+      "status": "Ready to practise · Play the scene or replay a line."
+    },
+    {
+      "id": "tutu-02",
+      "language": "zh",
+      "videoId": "Evy5Br2pzBI",
+      "title": "图图 02 · Welcome in",
+      "series": "大耳朵图图 · Big Ear Tutu",
+      "channel": "大耳朵图图官方频道",
+      "genre": "Season 1 · Ep. 3 · A1+",
+      "sourceUrl": "https://www.youtube.com/watch?v=Evy5Br2pzBI",
+      "scene": {
+        "start": 111.7,
+        "end": 124.3
+      },
+      "cues": [
+        {
+          "start": 111.7,
+          "end": 113.7,
+          "hy": "来了，来了！",
+          "publisherPinyin": "Lái le, lái le!",
+          "en": "Coming! I’m coming!",
+          "words": [
+            {
+              "surface": "来",
+              "lemma": "来",
+              "pinyin": "lái",
+              "meaning": "come"
+            },
+            {
+              "surface": "了",
+              "lemma": "了",
+              "pinyin": "le",
+              "meaning": "change of situation"
+            },
+            {
+              "surface": "来",
+              "lemma": "来",
+              "pinyin": "lái",
+              "meaning": "come"
+            },
+            {
+              "surface": "了",
+              "lemma": "了",
+              "pinyin": "le",
+              "meaning": "change of situation"
+            }
+          ]
+        },
+        {
+          "start": 113.7,
+          "end": 116.5,
+          "hy": "欢迎，欢迎！",
+          "publisherPinyin": "Huānyíng, huānyíng!",
+          "en": "Welcome! So glad you’re here!",
+          "words": [
+            {
+              "surface": "欢迎",
+              "lemma": "欢迎",
+              "pinyin": "huānyíng",
+              "meaning": "welcome"
+            },
+            {
+              "surface": "欢迎",
+              "lemma": "欢迎",
+              "pinyin": "huānyíng",
+              "meaning": "welcome"
+            }
+          ]
+        },
+        {
+          "start": 116.5,
+          "end": 118.5,
+          "hy": "图图妈，这是白小姐。",
+          "publisherPinyin": "Tútu mā, zhè shì Bái xiǎojie.",
+          "en": "Tutu’s mom, this is Ms. Bai.",
+          "words": [
+            {
+              "surface": "图图",
+              "lemma": "图图",
+              "pinyin": "Tútu",
+              "meaning": "Tutu"
+            },
+            {
+              "surface": "妈",
+              "lemma": "妈",
+              "pinyin": "mā",
+              "meaning": "mom"
+            },
+            {
+              "surface": "这",
+              "lemma": "这",
+              "pinyin": "zhè",
+              "meaning": "this"
+            },
+            {
+              "surface": "是",
+              "lemma": "是",
+              "pinyin": "shì",
+              "meaning": "is"
+            },
+            {
+              "surface": "白",
+              "lemma": "白",
+              "pinyin": "Bái",
+              "meaning": "Bai, a surname"
+            },
+            {
+              "surface": "小姐",
+              "lemma": "小姐",
+              "pinyin": "xiǎojie",
+              "meaning": "Miss or Ms."
+            }
+          ]
+        },
+        {
+          "start": 118.5,
+          "end": 119.9,
+          "hy": "她刚买了房子。",
+          "publisherPinyin": "Tā gāng mǎi le fángzi.",
+          "en": "She just bought a home.",
+          "words": [
+            {
+              "surface": "她",
+              "lemma": "她",
+              "pinyin": "tā",
+              "meaning": "she"
+            },
+            {
+              "surface": "刚",
+              "lemma": "刚",
+              "pinyin": "gāng",
+              "meaning": "just now"
+            },
+            {
+              "surface": "买",
+              "lemma": "买",
+              "pinyin": "mǎi",
+              "meaning": "buy"
+            },
+            {
+              "surface": "了",
+              "lemma": "了",
+              "pinyin": "le",
+              "meaning": "completed action"
+            },
+            {
+              "surface": "房子",
+              "lemma": "房子",
+              "pinyin": "fángzi",
+              "meaning": "house or home"
+            }
+          ]
+        },
+        {
+          "start": 119.9,
+          "end": 122.3,
+          "hy": "我带她到你家参观参观。",
+          "publisherPinyin": "Wǒ dài tā dào nǐ jiā cānguān cānguān.",
+          "en": "I brought her over to look around your home.",
+          "words": [
+            {
+              "surface": "我",
+              "lemma": "我",
+              "pinyin": "wǒ",
+              "meaning": "I"
+            },
+            {
+              "surface": "带",
+              "lemma": "带",
+              "pinyin": "dài",
+              "meaning": "bring someone"
+            },
+            {
+              "surface": "她",
+              "lemma": "她",
+              "pinyin": "tā",
+              "meaning": "her"
+            },
+            {
+              "surface": "到",
+              "lemma": "到",
+              "pinyin": "dào",
+              "meaning": "to"
+            },
+            {
+              "surface": "你",
+              "lemma": "你",
+              "pinyin": "nǐ",
+              "meaning": "your"
+            },
+            {
+              "surface": "家",
+              "lemma": "家",
+              "pinyin": "jiā",
+              "meaning": "home"
+            },
+            {
+              "surface": "参观",
+              "lemma": "参观",
+              "pinyin": "cānguān",
+              "meaning": "look around"
+            },
+            {
+              "surface": "参观",
+              "lemma": "参观",
+              "pinyin": "cānguān",
+              "meaning": "look around"
+            }
+          ]
+        },
+        {
+          "start": 123.5,
+          "end": 124.3,
+          "hy": "打扰了。",
+          "publisherPinyin": "Dǎrǎo le.",
+          "en": "Sorry to trouble you.",
+          "words": [
+            {
+              "surface": "打扰",
+              "lemma": "打扰",
+              "pinyin": "dǎrǎo",
+              "meaning": "disturb or trouble someone"
+            },
+            {
+              "surface": "了",
+              "lemma": "了",
+              "pinyin": "le",
+              "meaning": "part of the polite expression"
+            }
+          ]
+        }
+      ],
+      "answers": {},
+      "workbook": {
+        "level": "A1+",
+        "summary": "Two visitors arrive at a home. One introduces Ms. Bai, explains her recent purchase and gives the reason for the visit.",
+        "prediction": "Imagine someone is knocking. Which expression would you use before opening the door? Which would you use after opening it?",
+        "culture": "Parents often address one another using a child’s name plus 妈 or 爸. The guest’s 打扰了 acknowledges the host’s time. It can be polite even when the visit is welcome.",
+        "words": [
+          {
+            "hy": "来",
+            "en": "lái · come",
+            "example": "你来吗？ Nǐ lái ma? · Are you coming?",
+            "cueIndex": 0
+          },
+          {
+            "hy": "欢迎",
+            "en": "huānyíng · welcome",
+            "example": "欢迎来我家！ Huānyíng lái wǒ jiā! · Welcome to my home!",
+            "cueIndex": 1
+          },
+          {
+            "hy": "妈",
+            "en": "mā · mom",
+            "example": "我妈在这儿。 Wǒ mā zài zhèr. · My mom is here.",
+            "cueIndex": 2
+          },
+          {
+            "hy": "小姐",
+            "en": "xiǎojie · Miss or Ms.",
+            "example": "李小姐到了。 Lǐ xiǎojie dào le. · Ms. Li has arrived.",
+            "cueIndex": 2
+          },
+          {
+            "hy": "刚",
+            "en": "gāng · just now",
+            "example": "我刚到。 Wǒ gāng dào. · I just arrived.",
+            "cueIndex": 3
+          },
+          {
+            "hy": "买",
+            "en": "mǎi · buy",
+            "example": "我想买花。 Wǒ xiǎng mǎi huā. · I want to buy flowers.",
+            "cueIndex": 3
+          },
+          {
+            "hy": "房子",
+            "en": "fángzi · house or home",
+            "example": "房子很大。 Fángzi hěn dà. · The house is big.",
+            "cueIndex": 3
+          },
+          {
+            "hy": "带",
+            "en": "dài · bring someone",
+            "example": "我带你去。 Wǒ dài nǐ qù. · I’ll take you there.",
+            "cueIndex": 4
+          },
+          {
+            "hy": "家",
+            "en": "jiā · home",
+            "example": "你家在哪儿？ Nǐ jiā zài nǎr? · Where is your home?",
+            "cueIndex": 4
+          },
+          {
+            "hy": "参观",
+            "en": "cānguān · look around",
+            "example": "我们去参观吧。 Wǒmen qù cānguān ba. · Let’s go take a look around.",
+            "cueIndex": 4
+          },
+          {
+            "hy": "打扰",
+            "en": "dǎrǎo · disturb or trouble someone",
+            "example": "不打扰你了。 Bù dǎrǎo nǐ le. · I’ll let you get on with things.",
+            "cueIndex": 5
+          }
+        ],
+        "details": [
+          {
+            "prompt": "What does the host call out while approaching?",
+            "answer": "来了, repeated twice.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "prompt": "What is the visitor’s surname?",
+            "answer": "白, Bái.",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "prompt": "What has she recently bought?",
+            "answer": "A home, 房子.",
+            "evidence": [
+              3
+            ]
+          },
+          {
+            "prompt": "Whose home are they visiting?",
+            "answer": "The person being addressed, Tutu’s mom. Listen for 你家.",
+            "evidence": [
+              2,
+              4
+            ]
+          }
+        ],
+        "inference": [
+          {
+            "prompt": "Why might a new homeowner visit another home?",
+            "answer": "She may want ideas for her own home. We only know that she came to look around.",
+            "evidence": [
+              3,
+              4
+            ]
+          },
+          {
+            "prompt": "What tells you the host is happy to see them?",
+            "answer": "The repeated 欢迎 is a warm greeting.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "prompt": "Does the last speaker necessarily think something went wrong?",
+            "answer": "No. 打扰了 is a conventional courtesy when entering someone’s space.",
+            "evidence": [
+              5
+            ]
+          }
+        ],
+        "grammar": [
+          {
+            "prompt": "Where does 刚 go relative to 买?",
+            "answer": "Immediately before the verb. Try 我刚买了书, I just bought a book.",
+            "evidence": [
+              3
+            ]
+          },
+          {
+            "prompt": "What changed between 她刚买 and 我带她?",
+            "answer": "她 is the person buying in the first. In the second she is the person being brought along. The word stays the same.",
+            "evidence": [
+              3,
+              4
+            ]
+          },
+          {
+            "prompt": "Compare 看看 from lesson 1 with 参观参观. How is the longer verb repeated?",
+            "answer": "The whole two-syllable verb repeats, ABAB. It makes the visit sound casual.",
+            "evidence": [
+              4
+            ]
+          }
+        ],
+        "sequence": [
+          {
+            "event": "Someone answers the knock.",
+            "cueIndex": 0
+          },
+          {
+            "event": "The host greets the visitors.",
+            "cueIndex": 1
+          },
+          {
+            "event": "The guest is introduced.",
+            "cueIndex": 2
+          },
+          {
+            "event": "The companion explains the visit.",
+            "cueIndex": 4
+          },
+          {
+            "event": "A guest offers a polite acknowledgment.",
+            "cueIndex": 5
+          }
+        ],
+        "dictation": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "shadow": [
+          0,
+          1,
+          5
+        ],
+        "rewrite": "Write a four-turn doorstep conversation. Welcome a friend, introduce another guest using 这是, explain what the guest just bought using 刚, and end with a polite phrase.",
+        "sourceNote": "Big Ear Tutu · Season 1, episode 3. Short dialogue selection timed from the official channel’s on-screen captions. Pinyin, English and exercises prepared for Video Studio."
+      },
+      "workbookFingerprint": "cbc7efd69f9daf5ae146112cbb4261c3d284c2aef9dcf5596d8089ef542a8cdc",
+      "workbookRevision": "tutu-02-v1",
+      "captionSource": "Selected dialogue · Episode 3 · Simplified Chinese, pinyin and English",
+      "preparationState": "ready",
+      "status": "Ready to practise · Play the scene or replay a line."
+    },
+    {
+      "id": "tutu-03",
+      "language": "zh",
+      "videoId": "SXmrYX1fk0k",
+      "title": "图图 03 · I want that toy!",
+      "series": "大耳朵图图 · Big Ear Tutu",
+      "channel": "大耳朵图图官方频道",
+      "genre": "Season 1 · Ep. 4 · A2 bridge",
+      "sourceUrl": "https://www.youtube.com/watch?v=SXmrYX1fk0k",
+      "scene": {
+        "start": 137.9,
+        "end": 154.3
+      },
+      "cues": [
+        {
+          "start": 137.9,
+          "end": 140.3,
+          "hy": "牛爷爷说过了，这个玩具不能给你买。",
+          "publisherPinyin": "Niú yéye shuōguo le, zhège wánjù bù néng gěi nǐ mǎi.",
+          "en": "Grandpa Niu already said we can’t buy you this toy.",
+          "words": [
+            {
+              "surface": "牛",
+              "lemma": "牛",
+              "pinyin": "Niú",
+              "meaning": "Niu, a surname"
+            },
+            {
+              "surface": "爷爷",
+              "lemma": "爷爷",
+              "pinyin": "yéye",
+              "meaning": "grandpa"
+            },
+            {
+              "surface": "说",
+              "lemma": "说",
+              "pinyin": "shuō",
+              "meaning": "say"
+            },
+            {
+              "surface": "过",
+              "lemma": "过",
+              "pinyin": "guo",
+              "meaning": "before"
+            },
+            {
+              "surface": "了",
+              "lemma": "了",
+              "pinyin": "le",
+              "meaning": "already"
+            },
+            {
+              "surface": "这个",
+              "lemma": "这个",
+              "pinyin": "zhège",
+              "meaning": "this"
+            },
+            {
+              "surface": "玩具",
+              "lemma": "玩具",
+              "pinyin": "wánjù",
+              "meaning": "toy"
+            },
+            {
+              "surface": "不能",
+              "lemma": "不能",
+              "pinyin": "bù néng",
+              "meaning": "cannot"
+            },
+            {
+              "surface": "给",
+              "lemma": "给",
+              "pinyin": "gěi",
+              "meaning": "for"
+            },
+            {
+              "surface": "你",
+              "lemma": "你",
+              "pinyin": "nǐ",
+              "meaning": "you"
+            },
+            {
+              "surface": "买",
+              "lemma": "买",
+              "pinyin": "mǎi",
+              "meaning": "buy"
+            }
+          ]
+        },
+        {
+          "start": 140.3,
+          "end": 142.1,
+          "hy": "我要买嘛！我要买嘛！",
+          "publisherPinyin": "Wǒ yào mǎi ma! Wǒ yào mǎi ma!",
+          "en": "But I want it! I want it!",
+          "words": [
+            {
+              "surface": "我",
+              "lemma": "我",
+              "pinyin": "wǒ",
+              "meaning": "I"
+            },
+            {
+              "surface": "要",
+              "lemma": "要",
+              "pinyin": "yào",
+              "meaning": "want to"
+            },
+            {
+              "surface": "买",
+              "lemma": "买",
+              "pinyin": "mǎi",
+              "meaning": "buy"
+            },
+            {
+              "surface": "嘛",
+              "lemma": "嘛",
+              "pinyin": "ma",
+              "meaning": "pleading particle"
+            },
+            {
+              "surface": "我",
+              "lemma": "我",
+              "pinyin": "wǒ",
+              "meaning": "I"
+            },
+            {
+              "surface": "要",
+              "lemma": "要",
+              "pinyin": "yào",
+              "meaning": "want to"
+            },
+            {
+              "surface": "买",
+              "lemma": "买",
+              "pinyin": "mǎi",
+              "meaning": "buy"
+            },
+            {
+              "surface": "嘛",
+              "lemma": "嘛",
+              "pinyin": "ma",
+              "meaning": "pleading particle"
+            }
+          ]
+        },
+        {
+          "start": 142.7,
+          "end": 145.1,
+          "hy": "快点起床，不然牛爷爷要敲门喽！",
+          "publisherPinyin": "Kuài diǎn qǐchuáng, bùrán Niú yéye yào qiāo mén lou!",
+          "en": "Get up quickly or Grandpa Niu will come knocking!",
+          "words": [
+            {
+              "surface": "快点",
+              "lemma": "快点",
+              "pinyin": "kuài diǎn",
+              "meaning": "hurry up"
+            },
+            {
+              "surface": "起床",
+              "lemma": "起床",
+              "pinyin": "qǐchuáng",
+              "meaning": "get out of bed"
+            },
+            {
+              "surface": "不然",
+              "lemma": "不然",
+              "pinyin": "bùrán",
+              "meaning": "otherwise"
+            },
+            {
+              "surface": "牛",
+              "lemma": "牛",
+              "pinyin": "Niú",
+              "meaning": "Niu, a surname"
+            },
+            {
+              "surface": "爷爷",
+              "lemma": "爷爷",
+              "pinyin": "yéye",
+              "meaning": "grandpa"
+            },
+            {
+              "surface": "要",
+              "lemma": "要",
+              "pinyin": "yào",
+              "meaning": "is going to"
+            },
+            {
+              "surface": "敲",
+              "lemma": "敲",
+              "pinyin": "qiāo",
+              "meaning": "knock on"
+            },
+            {
+              "surface": "门",
+              "lemma": "门",
+              "pinyin": "mén",
+              "meaning": "door"
+            },
+            {
+              "surface": "喽",
+              "lemma": "喽",
+              "pinyin": "lou",
+              "meaning": "announces what is coming"
+            }
+          ]
+        },
+        {
+          "start": 145.1,
+          "end": 148.3,
+          "hy": "牛爷爷，牛爷爷，牛爷爷，牛爷爷！",
+          "publisherPinyin": "Niú yéye, Niú yéye, Niú yéye, Niú yéye!",
+          "en": "Grandpa Niu, Grandpa Niu, Grandpa Niu, Grandpa Niu!",
+          "words": [
+            {
+              "surface": "牛",
+              "lemma": "牛",
+              "pinyin": "Niú",
+              "meaning": "Niu, a surname"
+            },
+            {
+              "surface": "爷爷",
+              "lemma": "爷爷",
+              "pinyin": "yéye",
+              "meaning": "grandpa"
+            },
+            {
+              "surface": "牛",
+              "lemma": "牛",
+              "pinyin": "Niú",
+              "meaning": "Niu, a surname"
+            },
+            {
+              "surface": "爷爷",
+              "lemma": "爷爷",
+              "pinyin": "yéye",
+              "meaning": "grandpa"
+            },
+            {
+              "surface": "牛",
+              "lemma": "牛",
+              "pinyin": "Niú",
+              "meaning": "Niu, a surname"
+            },
+            {
+              "surface": "爷爷",
+              "lemma": "爷爷",
+              "pinyin": "yéye",
+              "meaning": "grandpa"
+            },
+            {
+              "surface": "牛",
+              "lemma": "牛",
+              "pinyin": "Niú",
+              "meaning": "Niu, a surname"
+            },
+            {
+              "surface": "爷爷",
+              "lemma": "爷爷",
+              "pinyin": "yéye",
+              "meaning": "grandpa"
+            }
+          ]
+        },
+        {
+          "start": 151.1,
+          "end": 153.3,
+          "hy": "图图妈，你还真有办法。",
+          "publisherPinyin": "Tútu mā, nǐ hái zhēn yǒu bànfǎ.",
+          "en": "Tutu’s mom, you really do have a way with things.",
+          "words": [
+            {
+              "surface": "图图",
+              "lemma": "图图",
+              "pinyin": "Tútu",
+              "meaning": "Tutu"
+            },
+            {
+              "surface": "妈",
+              "lemma": "妈",
+              "pinyin": "mā",
+              "meaning": "mom"
+            },
+            {
+              "surface": "你",
+              "lemma": "你",
+              "pinyin": "nǐ",
+              "meaning": "you"
+            },
+            {
+              "surface": "还真",
+              "lemma": "还真",
+              "pinyin": "hái zhēn",
+              "meaning": "really do"
+            },
+            {
+              "surface": "有",
+              "lemma": "有",
+              "pinyin": "yǒu",
+              "meaning": "have"
+            },
+            {
+              "surface": "办法",
+              "lemma": "办法",
+              "pinyin": "bànfǎ",
+              "meaning": "a way or solution"
+            }
+          ]
+        },
+        {
+          "start": 153.3,
+          "end": 154.3,
+          "hy": "可不是嘛。",
+          "publisherPinyin": "Kě bú shì ma.",
+          "en": "You can say that again!",
+          "words": [
+            {
+              "surface": "可不是嘛",
+              "lemma": "可不是嘛",
+              "pinyin": "kě bú shì ma",
+              "meaning": "exactly, strong agreement"
+            }
+          ]
+        }
+      ],
+      "answers": {},
+      "workbook": {
+        "level": "A2 bridge",
+        "summary": "A toy request and a wake-up call share one name. Listen for the switch from wanting something to predicting what someone will do.",
+        "prediction": "Listen for 买 from the previous lesson. Who wants to buy something this time? What word signals that the answer is no?",
+        "culture": "爷爷 can be a friendly title for an older man. 牛 is a surname here. Listen for the name in two different situations and decide what effect the adults hope it will have.",
+        "words": [
+          {
+            "hy": "爷爷",
+            "en": "yéye · grandpa",
+            "example": "爷爷在看书。 Yéye zài kàn shū. · Grandpa is reading.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "玩具",
+            "en": "wánjù · toy",
+            "example": "这是我的玩具。 Zhè shì wǒ de wánjù. · This is my toy.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "不能",
+            "en": "bù néng · cannot",
+            "example": "今天不能去。 Jīntiān bù néng qù. · We can’t go today.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "给",
+            "en": "gěi · for",
+            "example": "给你买本书。 Gěi nǐ mǎi běn shū. · I’ll buy you a book.",
+            "cueIndex": 0
+          },
+          {
+            "hy": "要",
+            "en": "yào · want to",
+            "example": "我要回家。 Wǒ yào huí jiā. · I want to go home.",
+            "cueIndex": 1
+          },
+          {
+            "hy": "快点",
+            "en": "kuài diǎn · hurry up",
+            "example": "快点来！ Kuài diǎn lái! · Come quickly!",
+            "cueIndex": 2
+          },
+          {
+            "hy": "起床",
+            "en": "qǐchuáng · get out of bed",
+            "example": "我七点起床。 Wǒ qī diǎn qǐchuáng. · I get up at seven.",
+            "cueIndex": 2
+          },
+          {
+            "hy": "不然",
+            "en": "bùrán · otherwise",
+            "example": "走吧，不然要迟到了。 Zǒu ba, bùrán yào chídào le. · Let’s go or we’ll be late.",
+            "cueIndex": 2
+          },
+          {
+            "hy": "敲",
+            "en": "qiāo · knock on",
+            "example": "谁在敲门？ Shéi zài qiāo mén? · Who’s knocking?",
+            "cueIndex": 2
+          },
+          {
+            "hy": "办法",
+            "en": "bànfǎ · a way or solution",
+            "example": "我有个办法。 Wǒ yǒu ge bànfǎ. · I have an idea.",
+            "cueIndex": 4
+          },
+          {
+            "hy": "可不是嘛",
+            "en": "kě bú shì ma · exactly, strong agreement",
+            "example": "今天真热。可不是嘛！ Jīntiān zhēn rè. Kě bú shì ma! · It’s hot today. It sure is!",
+            "cueIndex": 5
+          }
+        ],
+        "details": [
+          {
+            "prompt": "What is the child asking for?",
+            "answer": "A toy, 玩具.",
+            "evidence": [
+              0,
+              1
+            ]
+          },
+          {
+            "prompt": "Which part of the request repeats?",
+            "answer": "The entire plea, including the final 嘛.",
+            "evidence": [
+              1
+            ]
+          },
+          {
+            "prompt": "What must the child do quickly?",
+            "answer": "Get out of bed, 起床.",
+            "evidence": [
+              2
+            ]
+          },
+          {
+            "prompt": "What is Grandpa Niu supposed to do?",
+            "answer": "Knock on the door, 敲门.",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "inference": [
+          {
+            "prompt": "Does the toy exchange end with a purchase?",
+            "answer": "The excerpt contains a refusal and a protest. It gives no evidence of a purchase.",
+            "evidence": [
+              0,
+              1
+            ]
+          },
+          {
+            "prompt": "Why keep invoking the same name?",
+            "answer": "The adult seems to expect the name to influence the child’s behavior in both situations.",
+            "evidence": [
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "prompt": "Is the final reply a disagreement?",
+            "answer": "It expresses strong agreement despite containing 不是.",
+            "evidence": [
+              4,
+              5
+            ]
+          }
+        ],
+        "grammar": [
+          {
+            "prompt": "What does 给你 add to 买?",
+            "answer": "It identifies who the purchase is for. Try 给妈妈买花, buy flowers for Mom.",
+            "evidence": [
+              0
+            ]
+          },
+          {
+            "prompt": "Compare the two uses of 要.",
+            "answer": "In the plea it expresses a desire. Before 敲门 it points to a future action.",
+            "evidence": [
+              1,
+              2
+            ]
+          },
+          {
+            "prompt": "How does 不然 link the two clauses?",
+            "answer": "It introduces a consequence if the listener ignores the instruction. Try 快点走，不然要迟到了。",
+            "evidence": [
+              2
+            ]
+          }
+        ],
+        "sequence": [
+          {
+            "event": "An adult refuses to buy something.",
+            "cueIndex": 0
+          },
+          {
+            "event": "The child insists twice.",
+            "cueIndex": 1
+          },
+          {
+            "event": "The scene shifts to getting up.",
+            "cueIndex": 2
+          },
+          {
+            "event": "A name echoes repeatedly.",
+            "cueIndex": 3
+          },
+          {
+            "event": "Another adult comments on the tactic.",
+            "cueIndex": 4
+          }
+        ],
+        "dictation": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "shadow": [
+          1,
+          4,
+          5
+        ],
+        "rewrite": "Write a gentler version of the toy exchange. Ask for an item with 我要, give a reason using 今天不能, and offer an alternative. Then write a morning reminder using 快点 and 不然.",
+        "sourceNote": "Big Ear Tutu · Season 1, episode 4. Short dialogue selection timed from the official channel’s on-screen captions. Pinyin, English and exercises prepared for Video Studio."
+      },
+      "workbookFingerprint": "8f7c4b6a6000534dcee467153ae2e035b528c582191eae2200c6b3abe100c3ad",
+      "workbookRevision": "tutu-03-v1",
+      "captionSource": "Selected dialogue · Episode 4 · Simplified Chinese, pinyin and English",
+      "preparationState": "ready",
+      "status": "Ready to practise · Play the scene or replay a line."
+    }
+  ]
+}

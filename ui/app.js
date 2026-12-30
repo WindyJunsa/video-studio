@@ -2,6 +2,7 @@
 let bridge,library,current,player,tab='before',active=-1,loopIndex=-1,recorder,recordStream;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const time=t=>`${Math.floor(t/60).toString().padStart(2,'0')}:${Math.floor(t%60).toString().padStart(2,'0')}`;
+let sceneStop=null,pendingSceneTime=null;
 let captionKey='',sequenceAnswer='BDAC',linePage=0,videoRequested=false;const PAGE_SIZE=60;
 const hideWord=ArmenianWords.install(i=>current?.cues[i]);
 WatchView.install();
@@ -13,9 +14,10 @@ function message(s){$('#status').textContent=s;}
 function answerKey(key){return (current.workbookFingerprint?(current.workbookRevision||current.workbookFingerprint).slice(0,12)+':':'')+key;}
 function field(key,prompt){key=answerKey(key);return `<div class="prompt"><label>${esc(prompt)}<textarea data-answer="${key}">${esc(current.answers?.[key]||'')}</textarea></label></div>`;}
 function save(key,value){current.answers??={};current.answers[key]=value;bridge.answer(current.id,key,value);}
-function openEpisode(id){if(recorder?.state==='recording'){message('Stop your recording before changing episode.');return;}current=library.episodes.find(x=>x.id===id)||library.episodes[0];LearningModes.choose(current.id);active=-1;loopIndex=-1;captionKey='';linePage=0;videoRequested=false;hideWord();$('#loop').checked=false;WatchView.reset(false);mountVideo();render();}
+function openEpisode(id){if(recorder?.state==='recording'){message('Stop your recording before changing episode.');return;}sceneStop=null;pendingSceneTime=null;current=library.episodes.find(x=>x.id===id)||library.episodes[0];LearningModes.choose(current.id);active=-1;loopIndex=-1;captionKey='';linePage=0;videoRequested=false;hideWord();$('#loop').checked=false;WatchView.reset(false);mountVideo();render();}
 function render(){
  LearningModes.render();
+ renderScene();
  PreparationView.render();
  LessonBuilder.render();
  const focused=document.activeElement,answerFocus=focused?.dataset.answer,position=answerFocus?[focused.selectionStart,focused.selectionEnd]:null;
@@ -52,13 +54,50 @@ function renderActivity(){let h='',w=current.workbook||{},cues=current.cues;cons
  EnglishUnit.bind();
  WatchView.update(active,now());
 }
-function mountVideo(){captionKey="";$('#load-video').hidden=!!current.localMedia;$('#load-video').textContent='Load video';if(player?.destroy)player.destroy();player=null;if(!$('#player')){const holder=document.createElement('div');holder.id='player';$('#video-area').prepend(holder);}$('#hy').textContent=LearningModes.isEnglish()?'English subtitles appear here':(current.language==='zh'?'Chinese':'Armenian')+' subtitles appear here';$('#en').textContent=LearningModes.isEnglish()?'':'English translation appears beneath each line';const local=$('#local');local.pause();local.hidden=!current.localMedia;$('#video-note').textContent=current.localMedia?'Local media playback':'YouTube needs a working internet connection. If the player is unavailable, you can transcribe and play a local file.';if(current.localMedia){local.src='/data/'+encodeURIComponent(current.localMedia);$('#player').hidden=true;return;}$('#player').hidden=false;if(!current.videoId){$('#load-video').hidden=true;$('#player').hidden=true;$('#video-note').textContent='No video attached.';return;}if(!videoRequested){$('#video-note').textContent='Click Load video when you are ready. YouTube stays idle until then.';$('#load-video').hidden=false;return;}$('#load-video').hidden=true;if(window.YT?.Player)player=new YT.Player('player',{videoId:current.videoId,playerVars:{origin:location.origin,playsinline:1,rel:0,controls:0},events:{onReady:()=>{$('#video-note').textContent='';},onStateChange:()=>WatchView.wake(),onError:e=>{$('#video-note').textContent='YouTube playback unavailable (code '+e.data+'). Read the YouTube message above: sign-in verification or playback restrictions may require action. You can also use local media.';}}});}
+function renderScene(){
+ let bar=$('#scene-guide');
+ if(!bar){
+  bar=document.createElement('section');bar.id='scene-guide';
+  bar.innerHTML='<div><strong></strong><small></small></div><button type="button">▶ Play scene</button>';
+  $('.screen').before(bar);
+  bar.querySelector('button').onclick=()=>{
+   $('#loop').checked=false;loopIndex=-1;
+   seek(current.scene.start);
+  };
+ }
+ bar.hidden=!current.scene;
+ if(!current.scene)return;
+ bar.querySelector('button').textContent=videoRequested?'↻ Restart scene':'▶ Play scene';
+ const {start,end}=current.scene;
+ bar.querySelector('strong').textContent='大耳朵图图 · Big Ear Tutu   /   '+time(start)+' – '+time(Math.ceil(end));
+ bar.querySelector('small').textContent='This lesson covers a '+Math.round(end-start)+'-second scene. Press Play after it pauses to continue the full episode.';
+}
+function mountVideo(){captionKey="";$('#load-video').hidden=!!current.localMedia;$('#load-video').textContent=current.scene?'▶ Play scene':'Load video';if(player?.destroy)player.destroy();player=null;if(!$('#player')){const holder=document.createElement('div');holder.id='player';$('#video-area').prepend(holder);}$('#hy').textContent=LearningModes.isEnglish()?'English subtitles appear here':(current.language==='zh'?'Chinese':'Armenian')+' subtitles appear here';$('#en').textContent=LearningModes.isEnglish()?'':'English translation appears beneath each line';const local=$('#local');local.pause();local.hidden=!current.localMedia;$('#video-note').textContent=current.localMedia?'Local media playback':'YouTube needs a working internet connection. If the player is unavailable, you can transcribe and play a local file.';if(current.localMedia){local.src='/data/'+encodeURIComponent(current.localMedia);$('#player').hidden=true;return;}$('#player').hidden=false;if(!current.videoId){$('#load-video').hidden=true;$('#player').hidden=true;$('#video-note').textContent='No video attached.';return;}if(!videoRequested){$('#video-note').textContent=current.scene?'Play the scene or choose any subtitle time to start.':'Click Load video when you are ready. YouTube stays idle until then.';$('#load-video').hidden=false;return;}$('#load-video').hidden=true;if(window.YT?.Player)player=new YT.Player('player',{videoId:current.videoId,playerVars:{...(current.scene?{start:Math.floor(pendingSceneTime??current.scene.start)}:{}),origin:location.origin,playsinline:1,rel:0,controls:0},events:{onReady:e=>{
+ if(e?.target&&player!==e.target)return;
+ $('#video-note').textContent='';
+ if(current.scene){
+  sceneStop=current.scene.end;
+  if(pendingSceneTime!==null){
+   const t=pendingSceneTime;pendingSceneTime=null;
+   player.seekTo(t,true);player.playVideo();
+  }
+ }
+},onStateChange:()=>WatchView.wake(),onError:e=>{$('#video-note').textContent='YouTube playback unavailable (code '+e.data+'). Read the YouTube message above: sign-in verification or playback restrictions may require action. You can also use local media.';}}});}
 function now(){return current?.localMedia?$('#local').currentTime:player?.getCurrentTime?.()||0;}
-function seek(t){if(!current.localMedia&&!player){message('Load the video first, then replay this line.');return;}if(current.localMedia){$('#local').currentTime=t;$('#local').play().catch(()=>{});}else{player?.seekTo?.(t,true);player?.playVideo?.();}}
+function seek(t){
+ if(current.scene&&!current.localMedia){
+  sceneStop=t<current.scene.end?current.scene.end:null;
+  if(!player?.seekTo){pendingSceneTime=t;if(!player&&(!videoRequested||window.YT?.Player||!$('#youtube-api')))$('#load-video').click();return;}
+ }
+ if(!current.localMedia&&!player){message('Load the video first, then replay this line.');return;}if(current.localMedia){$('#local').currentTime=t;$('#local').play().catch(()=>{});}else{player?.seekTo?.(t,true);player?.playVideo?.();}}
 function seekCue(i){loopIndex=i;seek(current.cues[i].start);}
 window.onYouTubeIframeAPIReady=()=>{if(current)mountVideo()};
 window.onYouTubeSessionUpdated=()=>{if(!current||current.localMedia)return;if(videoRequested){mountVideo();message('YouTube session updated. The in-app player has reloaded.');}else message('YouTube session updated. Click Load video to play here.');};
-function playbackTick(){if(!current||document.hidden)return;let t=now();if($('#clock').textContent!==time(t))$('#clock').textContent=time(t);if($('#loop').checked&&loopIndex>=0&&t>=current.cues[loopIndex].end){seek(current.cues[loopIndex].start);return;}const i=WatchView.indexAt(current.cues,t);WatchView.update(i,t);if(i!==active){active=i;document.querySelectorAll('.cue').forEach(e=>e.classList.toggle('active',+e.dataset.cue===i));}const key=current.id+'|'+tab+'|'+i+'|'+(current.cues[i]?.hy||'');if(key!==captionKey){captionKey=key;hideWord();$('#hy').innerHTML=tab==='dictation'?'Listen first; reveal the transcript in the exercise below.':i<0?(current.cues.length?'…':'Captions not prepared'):LearningModes.markup(current.cues[i].hy,i);}const en=!LearningModes.isEnglish()&&$('#english').checked?(i<0?'':current.cues[i].en||'Translation not prepared'):'';if($('#en').textContent!==en)$('#en').textContent=en;}
+function playbackTick(){if(!current||document.hidden)return;let t=now();if($('#clock').textContent!==time(t))$('#clock').textContent=time(t);if($('#loop').checked&&loopIndex>=0&&t>=current.cues[loopIndex].end){seek(current.cues[loopIndex].start);return;}if(sceneStop!==null&&t>=sceneStop&&player?.getPlayerState?.()===1){
+   if(t-sceneStop<1.2)player.pauseVideo();
+   sceneStop=null;
+ }
+ const i=WatchView.indexAt(current.cues,t);WatchView.update(i,t);if(i!==active){active=i;document.querySelectorAll('.cue').forEach(e=>e.classList.toggle('active',+e.dataset.cue===i));}const key=current.id+'|'+tab+'|'+i+'|'+(current.cues[i]?.hy||'');if(key!==captionKey){captionKey=key;hideWord();$('#hy').innerHTML=tab==='dictation'?'Listen first; reveal the transcript in the exercise below.':i<0?(current.cues.length?'…':'Captions not prepared'):LearningModes.markup(current.cues[i].hy,i);}const en=!LearningModes.isEnglish()&&$('#english').checked?(i<0?'':current.cues[i].en||'Translation not prepared'):'';if($('#en').textContent!==en)$('#en').textContent=en;}
 setInterval(playbackTick,300);
 async function record(){try{recordStream=await navigator.mediaDevices.getUserMedia({audio:true});let chunks=[];recorder=new MediaRecorder(recordStream);recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>{let blob=new Blob(chunks,{type:recorder.mimeType}),url=URL.createObjectURL(blob),box=document.createElement('div');box.innerHTML=`<audio controls src="${url}"></audio><a download="${current.language==='zh'?'chinese':LearningModes.isEnglish()?'english':'armenian'}-practice.webm" href="${url}">Save recording</a>`;$('#recordings')?.append(box);recordStream.getTracks().forEach(t=>t.stop());if($('#record')){$('#record').disabled=false;$('#stop-record').disabled=true;}};recorder.start();$('#record').disabled=true;$('#stop-record').disabled=false;}catch(e){message('Microphone unavailable: '+e.message)}}
 function receiveEpisodePatch(raw){
@@ -78,7 +117,7 @@ function start(data){library=data;openEpisode(current?.id||LearningModes.initial
 new QWebChannel(qt.webChannelTransport,channel=>{bridge=channel.objects.studio;if(typeof ChatGPTView!=="undefined")ChatGPTView.connect(bridge);PreparationView.connect(bridge);LessonBuilder.connect(bridge);bridge.episodeChanged?.connect(receiveEpisodePatch);bridge.load(s=>start(JSON.parse(s)));bridge.changed.connect(s=>{const oldMedia=current.localMedia,oldVideo=current.videoId,oldLanguage=current.language||'hy',oldIds=new Set(library.episodes.map(e=>e.id));library=JSON.parse(s);const added=library.episodes.find(e=>!oldIds.has(e.id));if(added&&(added.language||'hy')===oldLanguage){openEpisode(added.id);return;}current=library.episodes.find(e=>e.id===current.id)||library.episodes.at(-1);if(recorder?.state!=='recording')render();if(current.localMedia!==oldMedia||current.videoId!==oldVideo){videoRequested=false;mountVideo();WatchView.reset();}else WatchView.update(active,now(),true);});bridge.status.connect(message);message('Your workbook saves automatically on this computer.');});
 let searchTimer;$('#search').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{linePage=0;renderLines()},150)};$('#prev-lines').onclick=()=>{linePage--;renderLines()};$('#next-lines').onclick=()=>{linePage++;renderLines()};$('#back').onclick=()=>{const previous=WatchView.previousIndex(current.cues,now());if(previous>=0)seekCue(previous);else message('No spoken subtitle is available yet.');};$('#replay').onclick=()=>{if(active>=0)seekCue(active);else message('Select a timed line first.')};$('#speed').onchange=e=>{if(current.localMedia)$('#local').playbackRate=+e.target.value;else player?.setPlaybackRate?.(+e.target.value)};$('#loop').onchange=()=>{loopIndex=active;if(loopIndex<0){$('#loop').checked=false;message('Select a subtitle line before looping.')}};
 $('#add').onclick=()=>$('#add-dialog').showModal();$('#cancel-add').onclick=()=>$('#add-dialog').close();$('#add-form').onsubmit=e=>{e.preventDefault();bridge.add($('#new-url').value,$('#new-title').value,current.language||'hy');$('#add-dialog').close();};$('#backup').onclick=()=>bridge.export();$('#fetch').onclick=()=>bridge.downloadSubtitles(current.id);$('#import-hy').onclick=()=>bridge.importSubtitles(current.id,current.language||'hy');$('#import-en').onclick=()=>bridge.importSubtitles(current.id,'en');$('#translate').onclick=()=>bridge.translate(current.id);$('#asr').onclick=()=>bridge.transcribe(current.id);$('#cancel-preparation').onclick=()=>bridge.cancelPreparation(current.id);
-$('#load-video').onclick=()=>{videoRequested=true;if(window.YT?.Player){mountVideo();return;}$('#load-video').textContent='Connecting…';if(!document.querySelector('#youtube-api')){const yt=document.createElement('script');yt.id='youtube-api';yt.src='https://www.youtube.com/iframe_api';yt.onerror=()=>{message('YouTube could not be reached. Check the proxy, then retry.');yt.remove();$('#load-video').textContent='Load video';};document.head.append(yt);}};$('#youtube-login').onclick=()=>{if(typeof ChatGPTView!=="undefined")ChatGPTView.close();bridge.signIn();};
+$('#load-video').onclick=()=>{if(current.scene&&pendingSceneTime===null)pendingSceneTime=current.scene.start;videoRequested=true;if(current.scene)renderScene();if(window.YT?.Player){mountVideo();return;}$('#load-video').textContent='Connecting…';if(!document.querySelector('#youtube-api')){const yt=document.createElement('script');yt.id='youtube-api';yt.src='https://www.youtube.com/iframe_api';yt.onerror=()=>{message('YouTube could not be reached. Check the proxy, then retry.');yt.remove();$('#load-video').textContent='Load video';};document.head.append(yt);}};$('#youtube-login').onclick=()=>{if(typeof ChatGPTView!=="undefined")ChatGPTView.close();bridge.signIn();};
 
 
 $('#dictionary-info').onclick=()=>$('#dictionary-dialog').showModal();$('#close-dictionary').onclick=()=>$('#dictionary-dialog').close();
